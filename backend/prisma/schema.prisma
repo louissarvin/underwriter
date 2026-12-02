@@ -1,0 +1,214 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  walletAddress String    @unique
+  nonce         String?
+  // Exact SIWS input issued with the nonce; verifySignIn compares every field strictly
+  siwsInput     Json?
+  lastSignIn    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  alertSubs     AlertSub[]
+}
+
+model ErrorLog {
+  id         String   @id @default(cuid())
+  errorCode  String
+  message    String
+  statusCode Int
+  stack      String?  @db.Text
+  context    String?  @db.Text
+  userId     String?
+  method     String?
+  path       String?
+  userAgent  String?  @db.Text
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  @@index([errorCode])
+  @@index([createdAt])
+}
+
+// Offerbook Loan account (decoded from mainnet; account state is the source of truth, not events)
+model ObLoan {
+  pubkey          String   @id
+  lender          String
+  borrower        String
+  taker           String
+  offer           String
+  status          String   // Active | Repaid | Defaulted
+  outcome         String   // repaid | defaulted_claimed | overdue_unclaimed | active
+  loanType        String   // Classic | Leverage
+  principalMint   String
+  principalDec    Int?
+  collateralKind  String   // Token | ClassicNft | ProgrammableNft | CoreNft | None
+  collateralMint  String?
+  collateralDec   Int?
+  collateralAmt   Decimal  @db.Decimal(38, 0)
+  principalAmt    Decimal  @db.Decimal(38, 0)
+  interestAmt     Decimal  @db.Decimal(38, 0)
+  repaidPrincipal Decimal  @db.Decimal(38, 0)
+  apyBps          Int
+  durationS       Int
+  createdAt       DateTime
+  expiredAt       DateTime
+  updatedAt       DateTime
+  extensionCount  Int
+  extendable      Boolean
+  // Filled by the market layer, point in time (candles closed before createdAt)
+  priceAtOpen     Float?
+  ltvAtOpen       Float?
+  priceAtExpiry   Float?
+  priceSource     String?
+  syncedAt        DateTime @default(now()) @updatedAt
+
+  @@index([collateralMint])
+  @@index([lender])
+  @@index([borrower])
+  @@index([outcome])
+  @@index([createdAt])
+}
+
+// Offerbook Offer account. Fulfilled/Cancelled offers are closed on chain, so rows missing from a sync are marked closed.
+model ObOffer {
+  pubkey          String   @id
+  creator         String
+  side            String   // Principal (lender offer) | Collateral (borrower offer)
+  status          String   // Active | PartiallyFilled
+  principalMint   String?
+  principalDec    Int?
+  collateralKind  String
+  collateralMint  String?
+  collateralDec   Int?
+  principalAmt    Decimal  @db.Decimal(38, 0)
+  remainingAmt    Decimal  @db.Decimal(38, 0)
+  collateralAmt   Decimal  @db.Decimal(38, 0)
+  remainingColl   Decimal  @db.Decimal(38, 0)
+  apyBps          Int
+  durationS       Int
+  createdAt       DateTime
+  expiredAt       DateTime
+  allowExtend     Boolean
+  allowPartial    Boolean
+  whitelisted     Boolean
+  // Escrow funding check (escrow is shared per user, so an open offer can be unfunded)
+  funded          Boolean?
+  closed          Boolean  @default(false)
+  syncedAt        DateTime @default(now()) @updatedAt
+
+  @@index([collateralMint])
+  @@index([closed, expiredAt])
+}
+
+model SyncState {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+// Coingecko (and other upstream) response cache. sha256 of the raw body is the provenance hash used in attestations.
+model ApiCache {
+  key       String   @id
+  source    String   // coingecko | jupiter | offerbook
+  path      String
+  body      Json
+  sha256    String
+  fetchedAt DateTime @default(now())
+  ttlSec    Int
+
+  @@index([source, path])
+}
+
+model CollateralRating {
+  id           String   @id @default(cuid())
+  mint         String
+  day          DateTime
+  model        String   // e.g. "uw-v1"
+  pdByTerm     Json
+  maxLtv       Json
+  breakEvenApy Json
+  haircut      Float
+  inputsHash   String
+  attestation  String?
+  createdAt    DateTime @default(now())
+
+  @@unique([mint, day, model])
+}
+
+// One row per backtest / evaluation run; report holds the full JSON
+model ModelRun {
+  id          String   @id @default(cuid())
+  kind        String   // backtest | prereg
+  model       String
+  configHash  String
+  planHash    String?
+  resultsHash String?
+  report      Json
+  createdAt   DateTime @default(now())
+}
+
+// Every attestation we publish, so the web can link to the explorer
+model AttestationRecord {
+  id          String   @id @default(cuid())
+  cluster     String   // devnet | mainnet
+  schemaName  String
+  address     String   @unique
+  nonce       String
+  signature   String
+  data        Json
+  createdAt   DateTime @default(now())
+}
+
+model AlertSub {
+  userId    String
+  wallet    String
+  telegram  String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, wallet])
+}
+
+// One-click Telegram linking (/watch/telegram/link): single-use 10 min tokens, stored as sha256 only
+model TelegramLinkToken {
+  tokenHash String    @id
+  userId    String
+  wallet    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// The Telegram private chat linked to a signed-in wallet, and its alert opt-ins
+model TelegramLink {
+  userId           String    @id
+  wallet           String
+  chatId           String
+  linkedAt         DateTime  @default(now())
+  offerAlerts      Boolean   @default(false)
+  offerAlertsSince DateTime?
+
+  @@index([chatId])
+  @@index([wallet])
+}
+
+// Alerts already sent, so a restart never repeats one (offer alerts are keyed offer:<pubkey>)
+model TelegramAlertLog {
+  chatId String
+  key    String
+  sentAt DateTime @default(now())
+
+  @@id([chatId, key])
+  @@index([sentAt])
+}
