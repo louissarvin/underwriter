@@ -1,0 +1,30 @@
+# Private notes and tooling, never published
+memory/
+.claude/
+.playwright-mcp/
+# Hackathon research notes and raw dumps
+/0*_*.md
+/1*_*.md
+/raw/
+/underwriter/
+
+# Secrets (also ignored per package)
+.env*
+!.env.example
+*.attester*.json
+.attester*.json
+node_modules
+.DS_Store
+
+# Design sources: only the current screens ship
+/web/design-src/*
+!/web/design-src/screens/
+/web/design-src/screens/*
+!/web/design-src/screens/v3/
+
+# Not part of the submission
+/docs/
+/.github/
+.vscode/
+CLAUDE.md
+.mcp.json
