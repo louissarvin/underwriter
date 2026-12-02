@@ -1,0 +1,12 @@
+node_modules
+# Keep environment variables out of version control (.env.example is the template)
+.env*
+!.env.example
+
+# Prisma generated client
+prisma/generated
+# Legacy location of the SAS authority keypair; keygen now writes ~/.config/underwriter/attester.json
+.attester.json
+# Server signer keypairs, staged and retired (scripts/attester-signer-*.ts)
+.attester-signer*.json
+.attester-signer*.json.pending
