@@ -1,0 +1,812 @@
+{
+  "1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm": {
+    "pool": "Diy8bJcVUqwEtXaRXBADEKBYSpH8MJNwmJ9vodMsHyKv",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "25wyr6L1aXx4XFGfYQmkWx99HrUkhLdhHz2mzPRsQ2d6": {
+    "pool": "26ugyWfQjLU3C5KoHjZcYqCxrMMmemqEzGYPJ1jKoGZo",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4": {
+    "pool": "6NUiVmsNjsi4AfsMsEiaezsaV9N4N1ZrD4jEnuWNRvyb",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "2giC2MXhhENo4jkbRjfAgNAZboTJtXZTsSFbMZKwpump": {
+    "pool": "HRB4i1TjFEFpWcCghp5Cx3XNVHfxukQnaAVBctVTia5q",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "2uQsyo1fXXQkDtcpXnLofWy88PxcvnfH2L8FPSE62FVU": {
+    "pool": "7Uxpxep7KTPWCp2tK9MTni4XpGSK2m4nVgDzWDz5TgKd",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "2zCo6bUowJMvr89ajxuWsPadAqJ2F9akCkxumNsSdgsL": {
+    "pool": "FTUpoJVUxqtjgiaaZCyvCMMJVEPLMWBf96ZuzxvBVAv1",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv": {
+    "pool": "2866MvCKPGz9LdnPcmPueoV3mA2Ac1ceEQ8Xqb9VNefu",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "31k88G5Mq7ptbRDf3AM13HAq6wRQHXHikR8hik7wPygk": {
+    "pool": "7YGHXMBpNLcDRLPUJfqzN79WMoh8Qniz52cNuZK6go7b",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "33eum82LaAhtv5YkUq1BdwEviSErH5CnFxqVNLT5pump": {
+    "pool": "ETMhxtENfkMK85TAcveEbZdBv9htziWzDSddmShRP2wB",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh": {
+    "pool": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG": {
+    "pool": "FhdW3Y6Ea6hXKbkGkt5YSAVtDNd5qJ8USevMaPyEr45S",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "3d1qHSAkQhoN7kN1C6tvpAArCkXWxwYdBng6taXCDM6u": {
+    "pool": "EBNUexqpB5WjKXJsfm3ruFt7zb7ZbXHZGR7YdhYuvuyy",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "4Cnk9EPnW5ixfLZatCPJjDB1PUtcRpVVgTQukm9epump": {
+    "pool": "zcdAw3jpcqEY8JYVxNVMqs2cU35cyDdy4ot7V8edNhz",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump": {
+    "pool": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "4LLbsb5ReP3yEtYzmXewyGjcir5uXtKFURtaEUVC2AHs": {
+    "pool": "7AhWSjMiXtxgZ6tB39V65sF3Rguv6arkbLWyk2v9MxRV",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "4PX31xRA1BaAyb2Js45ZKYp92VGWGp47yWeVs5CGVKbf": {
+    "pool": "C9rXc65S696jzu5d3YLByE9M5CEfJc6TpG48p5wYd7gV",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
+    "pool": "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "4sWNB8zGWHkh6UnmwiEtzNxL4XrN7uK9tosbESbJFfVs": {
+    "pool": "Gc7JmCgTDyE54ux1GnchJtgLMHyQfgcEMFqwiittVdXS",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
+    "pool": "Cgnuirsk5dQ9Ka1Grnru7J8YW1sYncYUjiXvYxT7G4iZ",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "5Y8NV33Vv7WbnLfq3zBcKSdYPrk7g2KoiQoe7M2tcxp5": {
+    "pool": "7jhhyxPUKpu42hPGSYwgMXbR2dtVJHKhs8DW3sAAgAvX",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "5dvXTZ5qwgafnHtwu3Ls3QrWx1U4LQsFeCuJgkk4QEC6": {
+    "pool": "2y6PCqa4fEp3jLiFdan9jVMw7LSK8F3gwsTfy8p7traE",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm": {
+    "pool": "DTiBAEcwuXusjfr7DJ3S84nnRBTo2npcHxbYiNtybk1B",
+    "pinnedAt": "2026-12-08T06:10:04.669Z",
+    "reason": "auto: top pool by 24h unique traders (170), meteora"
+  },
+  "5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC": {
+    "pool": "5uTwG3y3F5cx4YkodgTjWEHDrX5HDKZ5bZZ72x8eQ6zE",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "6DNSN2BJsaPFdFFc1zP37kkeNe4Usc1Sqkzr9C9vPWcU": {
+    "pool": "4PWbdEBEg6LVAGzqe2cR7TnNQVLZ7zmowUVe2GtHcZFw",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "6FrrzDk5mQARGc1TDYoyVnSyRdds1t4PbtohCD6p3tgG": {
+    "pool": "2e3WeM4WwdEqwTtRnWN3gJSbhNg1P6Aj2y7kEdfrYbix",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx": {
+    "pool": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "6RXiM7kFbVhqNnS12m8gUjNrvzUdL9kRTsYGJWHEFQTc": {
+    "pool": "HU92r1WaiLq6GMeymyNcdyRSjo7fzzTu9AUuA5EouFaD",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "6uoPEoRWRpcMc6N9YrpUds7PWMzn63WNZoxXfUrJpump": {
+    "pool": "BfFVqvj4zotj8CkY6xZH3fvsFtfm1gDSjD2NDh4jZ4fc",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "7C56WnJ94iEP7YeH2iKiYpvsS5zkcpP9rJBBEBoUGdzj": {
+    "pool": "49BRAsqXq5S8SLGfrmeMGn8sYAvkUniB6Wr4dYibzfZ8",
+    "pinnedAt": "2026-12-08T06:10:07.622Z",
+    "reason": "auto: top pool by 24h unique traders (n/a), meteora"
+  },
+  "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr": {
+    "pool": "HBS7a3br8GMMWuqVa7VB3SMFa7xVi1tSFdoF5w4ZZ3kS",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "7GxATsNMnaC88vdwd2t3mwrFuQwwGvmYPrUQ4D6FotXk": {
+    "pool": "CZvvnRgNcmb3272ZzYKQWUjYVTJXZ7Xu9yTgWEm1JeD",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "7HfEDdgghGvgfjeAPoHGVfS7mM9mUeQBGXF68D9HgN5M": {
+    "pool": "7L2QGSAghdbr3W9kNpkGWH8MTHTW7XztjiZxKGhWSHKY",
+    "pinnedAt": "2026-12-08T06:10:07.972Z",
+    "reason": "auto: top pool by 24h unique traders (0), raydium-clmm"
+  },
+  "7KEPApdbBMByrmqihz3bht2uMhFQcatjfSFQCKq66kH3": {
+    "pool": "Cprsvqk2riV3WmTewKK9m6cm62zaAqLDArAbBmN3pe4f",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs": {
+    "pool": "3nLR2KnqC4ZHmPbjJgZCmfKazPjyxZEeqQv77sctcs4P",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump": {
+    "pool": "FDrY5i5kuadZ1ik8gPS26qjj9Rw9mpufXMegGC2HNSP7",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "8Ki8DpuWNxu9VsS3kQbarsCWMcFGWkzzA8pUPto9zBd5": {
+    "pool": "AtWMAA6T9t8cq8XCccCFPGDNNQYXhScuNuY6WVRi7FKe",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "8wxkvAfEns76yBzu4MnbV7VnXWjg3iDPA9uwAQ6cpump": {
+    "pool": "Ak7hDCxDSocD2ZgJBCa1ZwLcuDQz5F6n747a7rQtpXE3",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g": {
+    "pool": "31KrYUDzgEQhEgr1JSNVfHAknWACcF97CtUaU8enKQsy",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
+    "pool": "C9U2Ksk6KKWvLEeo5yUQ7Xu46X7NzeBJtd9PBfuXaUSM",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "9BEcn9aPEmhSPbPQeFGjidRiEKki46fVQDyPpSQXPA2D": {
+    "pool": "EZafu8hT4X4STnVKJKmQKy98q2X8tz3JBzBzbP5xyK1D",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump": {
+    "pool": "6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "9iq5Q33RSiz1WcupHAQKbHBZkpn92UxBG2HfPWAZhMCa": {
+    "pool": "CS8nHXig4oxwnGf8Jrmo7qWqzRRkMQeQ3zLv1VNhCmXs",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "A13oRB9FFaiUjfi6LdCg6p9ka1u8SfGkUFs4SKvPpump": {
+    "pool": "Nx9dcwNs3iJxM5YAxshMHE4aYJHdDyyGMhVcmaSgfu8",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": {
+    "pool": "2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump": {
+    "pool": "AB1eu2L1Jr3nfEft85AuD2zGksUbam1Kr8MR3uM2sjwt",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs": {
+    "pool": "FrrzSeT56FHgMruMaEWsC5qL1wFZecMFs2stUypAyJvw",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "AVF9F4C4j8b1Kh4BmNHqybDaHgnZpJ7W7yLvL7hUpump": {
+    "pool": "AADJrfmWoHVXZhF1UkbHvNC5tqrBpkGdSaxtMYteDm2x",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
+    "pool": "HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg": {
+    "pool": "G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "AvZZF1YaZDziPY2RCK4oJrRVrbN3mTD9NL24hPeaZeUj": {
+    "pool": "6fteKNvMdv7tYmBoJHhj1jx6rHcEwC6RdSEmVpyS613J",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P": {
+    "pool": "2ZpMe2JCc9hsNDJgV2oGUyVhCuociD3TNEdBcjF8KMbz",
+    "pinnedAt": "2026-12-08T06:10:13.100Z",
+    "reason": "auto: top pool by 24h unique traders (145), meteora-dlmm-pro"
+  },
+  "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta": {
+    "pool": "3D854kknnQhu9xVaRNV154oZ9oN2WF3tXsq3LDu7fFMn",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "BFgdzMkTPdKKJeTipv2njtDEwhKxkgFueJQfJGt1jups": {
+    "pool": "7ccKzmrXBpFHwyZGPqPuKL6bEyWAETSnHwnWe3jEneVc",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy": {
+    "pool": "7o3bfXjeDL6Wzuwk1VR8nvEwSJTA2hHJhBgUA95nFDDa",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "BULKoNSGzxtCqzwTvg5hFJg8fx6dqZRScyXe5LYMfxrn": {
+    "pool": "DZ2CDVCD7CLxkMGeZEN79qnpiogUQAf2qM3HBkNeWKbZ",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "BcHEaaTCvycPwwsJ9yQTXdHP9X2gCLkznDbZ8VySpump": {
+    "pool": "EDeuGoVFTEUvWZvNGQH6UvSs5uk6RLgKTvr3MgY32ouw",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "BkDKvbUQpr17c5w3zZzEA1VvpirgWcKuMEHtiYGEaP1c": {
+    "pool": "4cydgRbJ7yZu6tvFH1SmrjKPrJ1iQa3eYAcPiHDPCiJS",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr": {
+    "pool": "4ju8phDxUU4WSJP1wWPLZ8R2KRCqwP3VZFXAqhT9cfVy",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "C1mBfBoDkwWfd6uTFZp62ARHLjeVp3bDpCDMfMZtPngE": {
+    "pool": "C7r9jXWiVYmBYR2Jj5YSLiEitUGJPjQXWeg7HPU8NwUk",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "C7heQqfNzdMbUFQwcHkL9FvdwsFsDRBnfwZDDyWYCLTZ": {
+    "pool": "DeAWLtRGAqCW7imV1jSC9NZkRKKGStFC1U7eDFBRxryR",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": {
+    "pool": "DLZhgwhLVCQWucBVSmY7QwKgcDCQaVvNwQ3DnAoatYzy",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta": {
+    "pool": null,
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt), token OHLCV only"
+  },
+  "CB9dDufT3ZuQXqqSfa1c5kY935TEreyBw9XJXxHKpump": {
+    "pool": "BAX9M9a5FVy5cNiewwnuwkVDzhSg9psZnb4fJ9r677tN",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "CGEDT9QZDvvH5GmVkWJH2BXiMJqMJySC9ihWyr7Spump": {
+    "pool": "5tYFviFWQRKV9BJSTHGitbdqEYC1BGUgRUDnSADUXqJP",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "CGmBrG4GRiMvFSGaEiB7cwEd9uDYiqrXzkoyR2Qa3KrC": {
+    "pool": "BZopKpddoJcuCF13zkzThs68oT9uHMD88qo6BteDsNqp",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "CTPoyCwkjMvoJwU4xvZZqoD8tiYk6yDchySiN5gGpump": {
+    "pool": "3dcwhqJp6JBTJPq8ga335HWgSQVS7uQmdmeX7iGjMNpj",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
+    "pool": "5wNu5QhdpRGrL37ffcd6TMMqZugQgxwafgz477rShtHy",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "CniPCE4b3s8gSUPhUiyMjXnytrEqUrMfSsnbBjLCpump": {
+    "pool": "9fmdkQipJK2teeUv53BMDXi52uRLbrEvV38K8GBNkiM7",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "CrAr4RRJMBVwRsZtT62pEhfA9H5utymC2mVx8e7FreP2": {
+    "pool": "7JWFfS92Ai7s9WzxEyRieUpXvJ3Xmb2YuhhJoefvAA31",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "CtzPWv73Sn1dMGVU3ZtLv9yWSyUAanBni19YWDaznnkn": {
+    "pool": "CaQLX9EYyEeSFqaV3E6wcqv4W4KYrF3PTmWdzd5v6upd",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5": {
+    "pool": "E5H5BXLranyJFHEzvR3R2j6kGDQ3Fnx8sPKSsgYqyya8",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "DRAMjSWR7HRfJKjRkvQWYL2bcaejaVhuxEcjf4pAY4Cw": {
+    "pool": "ECkcSDJvKiyoVU5f1L6CgpSmMVd1S4KGRkXW56f1bEWN",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": {
+    "pool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "DitHyRMQiSDhn5cnKMJV2CDDt6sVct96YrECiM49pump": {
+    "pool": "Gj5t6KjTw3gWW7SrMHEi1ojCkaYHyvLwb17gktf96HNH",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7": {
+    "pool": "9kx6CHCKtGqDYMq4KPhpxFCZorgJZDFXT9a5iJx9S1Ab",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
+    "pool": "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "E65CoK961Rs5LzKhGZxbKsB7xpFhYhXogH8nhr8zamTK": {
+    "pool": null,
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt), token OHLCV only"
+  },
+  "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": {
+    "pool": "D6NdKrKNQPmRZCCnG1GqXtF7MMoHB7qR6GU5TkG59Qz1",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "EmcxFTNVDqyLHp11NvwvLZ4D7LKGbG9i7B8RF7dwpump": {
+    "pool": "GN9whJWrkgU8jBRpM5oa4iwSzYw1LivjB397DSyvbVG",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB": {
+    "pool": "23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "F35yYmTR6PqkbTx449P1eGhB57mRhWAdYs93eCo2dMZR": {
+    "pool": "5wPsx4CaymxpJ9XYupMhSMzr5cDnoq7zEZSceKf5vvXg",
+    "pinnedAt": "2026-12-08T06:10:21.489Z",
+    "reason": "auto: top pool by 24h unique traders (0), raydium-clmm"
+  },
+  "FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF": {
+    "pool": "Gxvt2wKNiDZcnEK8GQ6Cyb8x1Kvm4nm2kT2itDmYdEFa",
+    "pinnedAt": "2026-12-08T06:10:21.748Z",
+    "reason": "auto: top pool by 24h unique traders (6), metadao"
+  },
+  "FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump": {
+    "pool": "5ByL7MZoLABYnwMPZKPKjf4MGkZ7FeBzrAnos19Pre2z",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "FtateF34Xzawa91bpbVNdX72hZYo9cymRDYqBreHHbJi": {
+    "pool": "6tMVLioTrzW65RWRAftNWPSf1JikYWRVsP87w9h9em2a",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG": {
+    "pool": "GUWFT7bbLphGrcpAPnnEnBbe1uErv9e6LLC2qPx2wZy1",
+    "pinnedAt": "2026-12-08T06:10:22.027Z",
+    "reason": "auto: top pool by 24h unique traders (139), raydium-clmm"
+  },
+  "GArhnnDj3GYhmQeApKVXaRv4TQFwhPcs3SNF6FXsTeXq": {
+    "pool": "7gQAo33EVZkZx4md4wy4ydqdMnk6Y2869Ah1C6WLdUgp",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "GMvCfcZg8YvkkQmwDaAzCtHDrrEtgE74nQpQ7xNabonk": {
+    "pool": "6sEkZ73vph5AFYmQTzaV6H5vAQQLZ2C8WqeCQ6MhLqFk",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "GNE6oDS6jHrfaV3GQVVCCp37fDnT7PiPuewMKBj2bqNm": {
+    "pool": "4D2MXM8H7sKpyeXMQ9T4eULc3qb2fWBBE8Un9P6eEx8W",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "GTBxUiw6wJdmmkCGZgRHLyYxqu1vG4KtRpeox6yDpump": {
+    "pool": "4R8CiMnJWDNoes3fQi1ccPFJygPXazaHaWpHrN3rZeNj",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "GcV9tEj62VncGithz4o4N9x6HWXARxuRgEAYk9zahNA8": {
+    "pool": "Kzk6n5uQHUbYTonxS4zz4YqvtokzVRCuuwBpCPv9dm3",
+    "pinnedAt": "2026-12-08T06:10:26.052Z",
+    "reason": "auto: top pool by 24h unique traders (0), manifest"
+  },
+  "Ge87EtsjwRQbHaqQmKRno69RFTwh9bfSsm99XNxTpump": {
+    "pool": "E3SotafntrgRg9XjppxqoJWSR4GUaJV7sA8u4a89rYo6",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "GoLDppdjB1vDTPSGxyMJFqdnj134yH6Prg9eqsGDiw6A": {
+    "pool": "C4LZ1YcqVbbCh3WqDuig7zQpG24o4UUDXwdJjhoy7PjR",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs": {
+    "pool": "6ScK5vYV7tbe8rR6Sc8gJwDzKkotNjRFzCe6YCw8Nfkg",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "GxHksENo754dKj6kv5d2z7ey9KwE7YSRYgRCtoFYd2yq": {
+    "pool": "PKF8YZngxf7zmzXDMGmeCjLeob9YG6aMGG85ZUxPEF3",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw": {
+    "pool": "HMBtgxCCc8Tukkm668qbxQUbjUVEAP37b9oAFfWffCUy",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3": {
+    "pool": "8erNF5u3CHrqZJXtkfY8CjSxFYF1yqHmN8uDbAhk6tWM",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "HeeBovJNKd27tQ6xkeP1dfSyTr8LyLwhJz9wfFTbPLEX": {
+    "pool": "BWByACAvEwJwem1mjFtUGLGDLbw4m5dKyNNYBqJcWWet",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "HgTGdc29D5bDMrDvsCLnorxz899VyDj7ZN7FPa6vpump": {
+    "pool": "4MWjp1aBQqE9Y6iC5cd3NrVvWWcHsN2LgpjWYMDK7u7E",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "HnnGv3HrSqjRpgdFmx7vQGjntNEoex1SU4e9Lxcxuihz": {
+    "pool": "8cq1iHS25zc9b7XmTyHUqjk7DRjHBqJcM6x9Tt2XJnTu",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "HxQhDGYqyjorgogMJx7YbBHADEDxuHhLnMMmr6VYpyn": {
+    "pool": "BNEeD53WYjj8qfHEZtbUXyc1eL1cQv5HLb5H6yKgN7eo",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr": {
+    "pool": "ArisQNcbjXPJD7RgPRvysatX3xcfHPTbcTkfD8kDoZ9i",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn": {
+    "pool": "Hp53XEtt4S8SvPCXarsLSdGfZBuUr5mMmZmX2DRNXQKp",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr": {
+    "pool": "5gwmcjXMy6jmWHAXS4rTcPSRbgkm92RnyYBRtMQJsREw",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": {
+    "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD": {
+    "pool": "4tgA77vUnDaTADqGJYhJYT1Qf8nnukxFGohoXR3tzPau",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta": {
+    "pool": "EXpXkwcWDhjEYyC5pfNfxsu8fUtK4CDCYTZR4ApQNRzo",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL": {
+    "pool": "5hbf9JP8k5zdrZp9pokPypFQoBse5mGCmW6nqodurGcd",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5": {
+    "pool": "879F697iuDJGMevRkRcnW21fcXiAeLJK1ffsw2ATebce",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1": {
+    "pool": "9XVKRT2D53LEDyA5jyhBLMEv23kw91iNrXBzvghUDfT9",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "MukLDtJ8Cx9DxLbeyLRSWPSposTMWuwHANbuaudpump": {
+    "pool": "DA4pM4xSDY4M9V4CgAKKBVH1pw1yscTQQa5nEkGHuKpt",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "NUZ3FDWTtN5SP72BsefbsqpnbAY5oe21LE8bCSkqsEK": {
+    "pool": "GTEGbHvwMp6Tb6X8FUsmpiKGGApCskyHx5BgVF9adeBJ",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "PreANxuXjsy2pvisWWMNB6YaJNzr7681wJJr2rHsfTh": {
+    "pool": "hPepu6zAuzJfFZshUWhsiPqG4LFe1FhHsd9gbQy45nE",
+    "pinnedAt": "2026-12-08T06:10:30.600Z",
+    "reason": "auto: top pool by 24h unique traders (18), raydium-clmm"
+  },
+  "PresTj4Yc2bAR197Er7wz4UUKSfqt6FryBEdAriBoQB": {
+    "pool": "AAB2XATNJVDspbmFYA82TVWLrjrjBMdgQnJYmbpoUU78",
+    "pinnedAt": "2026-12-08T06:10:29.877Z",
+    "reason": "auto: top pool by 24h unique traders (77), raydium-clmm"
+  },
+  "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3": {
+    "pool": "CgPE85QVWX3Ca4isTetNwSirCVTVRkWEjq42yhT2rJfV",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3": {
+    "pool": "H5zhyinHqif8sL6fkSKyYei1Qjuw2kcK9tN4EtxrcvfN",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH": {
+    "pool": "4vRC6Qne8HPUN98mJr88vRkRD9N4cadyrGtPwVU3CV86",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "SNS8DJbHc34nKySHVhLGMUUE72ho6igvJaxtq9T3cX3": {
+    "pool": "9PoWpAcZeUWufRHCBazk7yUbj9d8wkVYsQDU38Ep8trY",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb": {
+    "pool": "FjuBy7jjf9DXj9d3R7cHpvcnoFW2iQxf7F7P3vqx4Jza",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "SV151D5pjygAKA8aJJcKzm4wFnRX5G92Fye94jQJk7g": {
+    "pool": "HyHV3L5c2ewAhRWyYdVgNvuEUKPsU79MwCaqWzKbzeWr",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "SiLVFMgD3eD2rgK628NbTBq9MnuJF5FW2CRaVyTB35L": {
+    "pool": "C4KpUfCB44x2zmriNAvM1uTa6hPhBPcvpLDdaMHampyx",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "So11111111111111111111111111111111111111112": {
+    "pool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo": {
+    "pool": "6PTm7MkUmtsLU7w6dWrMHJAt8PnzoCgcZdKyTKEhUAPL",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "TUNAfXDZEdQizTMTh3uEvNvYqJmqFHZbEJt8joP4cyx": {
+    "pool": "GRieKDTkYHWD64Y1srMqr5yEx4NwVyMQ5S3XC5BjEKUA",
+    "pinnedAt": "2026-12-08T06:10:33.003Z",
+    "reason": "auto: top pool by 24h unique traders (50), meteora-damm-v2"
+  },
+  "Tqj8yFmagrg7oorpQkVGYR52r96RFTamvWfth9bpump": {
+    "pool": "F42tZnKPavq1VUcrL6ymhc6YqVpt84fWwgzbNTv2wb3W",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "VAULTVXqi93aaq9FsyPKgdgp6Ge1H1HoSvNC4ZbqFDs": {
+    "pool": "Mr8yroJ1BPeWvupdh76yAsuJGJsSZSRUDXGypS4nsET",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk": {
+    "pool": "7BZzoP3QB2zK3R7WqRzjS5fpeeErgdy3HGzxXrN97aEY",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp": {
+    "pool": "BFKBQT4yFZPtzyttHQayNmjDJYduvFaPXuytMgnaqexV",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "X7j77hTmjZJbepkXXBcsEapM8qNgdfihkFj6CZ5ondo": {
+    "pool": null,
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt), token OHLCV only"
+  },
+  "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8": {
+    "pool": "AHNN6JmvaGG6XUoSg7sEr38gRYDB2jTbUvqXVuqaRHpq",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH": {
+    "pool": "DU9dgBU6Yh2JjsYcjtRY21G14dhQxn6Xm5PT949Sa4tA",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu": {
+    "pool": "A4D97SV1dfCffDo58FEJtZoYycqVTaGVZiDdLiZffDNK",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ": {
+    "pool": "GMjGLWzvK75LPetrgAmdeXnvxc4fUuQPwJxeQqTDU1aG",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB": {
+    "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ": {
+    "pool": "2ngTuP7xA581dqX9uJkGRqxmKuehY3k4SDfPebeoRG2J",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu": {
+    "pool": "3L7KbPVaAQA4UTecaGQYsm6UCq5F3sZM9zAYkxqYt63j",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh": {
+    "pool": "6R4r93V5fcMzc13CL2enEepDSYcr4Qx3ptZBDwudTXCo",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM": {
+    "pool": "2ZWHRV1XND2kEUiSizsWHTV8ZHoNxe9afCNLg5Xb6aJV",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4": {
+    "pool": "5bY2fh9rgTYaBDxFGFJmddhaDkm5zwiWP6b2ZsjJZyP",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W": {
+    "pool": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX": {
+    "pool": "D6bRhQUcR9B7bPbbqgxpE17MjyUjBtr8hHQCcJoHrrv1",
+    "pinnedAt": "2026-12-08T06:10:37.448Z",
+    "reason": "auto: top pool by 24h unique traders (394), raydium-clmm"
+  },
+  "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1": {
+    "pool": "GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re": {
+    "pool": "78ReVNMLGRWmjtf2HmBoHUe2pRcsctXTTbxJnbhchyze",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg": {
+    "pool": "3Z4H4H9bCcLyt1MmK44J5KZWkJ7taiU821QDTVZYaCpz",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "YXE7mph6XhsgnyezkMEcTuohSuWhbLWfwx2Hh6mondo": {
+    "pool": "8gFwYbMv7FtoAivtdSiG56JgAnePeH1uQAY5Xofrkkpm",
+    "pinnedAt": "2026-12-08T06:10:39.004Z",
+    "reason": "auto: top pool by 24h unique traders (n/a), manifest"
+  },
+  "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU": {
+    "pool": "5VXPSSnSxa2bP9HPdHXt9pCXVyfwXwRN8HRE2pyoN88M",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "ZEXy1pqteRu3n13kdyh4LwPQknkFk3GzmMYMuNadWPo": {
+    "pool": "83xJjjvCPLk1qgQxjEudTthpWXmbJRFS9QRbvaXHRgyC",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij": {
+    "pool": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "hf34pZHnV4entu9bdp4pFEmeKpivEUeSUhASgWopump": {
+    "pool": "91b1Q46q5dif6GNubbRfgMY3XgcuzTofhnssTdpG5Uqw",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo": {
+    "pool": "2Kf5QfQev97qSyFLGVxVXdDHVpgrkZEoDNmgW9cbn2bA",
+    "pinnedAt": "2026-12-08T06:10:41.154Z",
+    "reason": "auto: top pool by 24h unique traders (4), orca"
+  },
+  "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL": {
+    "pool": "2UhFnySoJi6c89aydGAGS7ZRemo2dbkFRhvSJqDX4gHJ",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v": {
+    "pool": "DtYKbQELgMZ3ihFUrCcCs9gy4djcUuhwgR7UpxVpP2Tg",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "kyKYFGGhy5YAg6Yotedj7ZtByUBepsraT4BFkF3Uxmk": {
+    "pool": "BRsByoD7tbmL3WSUmTx2Szp3CpZFc8DRicbqe8WsHrr5",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE": {
+    "pool": "Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp": {
+    "pool": "3Mt1bpU3fnSXyPEm66HKKXyQTpLWrwYziPLqwTqK4ZT7",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL": {
+    "pool": "3XLkRVg69AgwKAbnSjJpm3PB4QgVeXFEjiXfw5shWMBT",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": {
+    "pool": "BofA2ViUSudPBTUms2KRuG6AHNeMawjNfwqTJDgx5BKW",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "sTorERYB6xAZ1SSbwpK3zoK2EEwbBrc7TZAzg1uCGiH": {
+    "pool": "A2KVz3Hqv9Bd3qgmUk3yV2gNXErzifq7eQnGDXdUnSFE",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "sUSDai6Y3GxysDEtA9BVcEFTaog6UZpYUVxJiMhAKYE": {
+    "pool": "2JwiWq6zeBgooqKvLZSafEgB8QYuAEsfHxp253i6oJ8n",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "sc1dNAxRBj5CNWaGC26AR7PEW75R36Umzt1V8vuP8kZ": {
+    "pool": "4mhdn8QCiGjdc5zigoqKjwBR9mGKN5Ec5cxYguUnEbvG",
+    "pinnedAt": "2026-12-08T06:10:43.983Z",
+    "reason": "auto: top pool by 24h unique traders (n/a), meteora"
+  },
+  "star9agSpjiFe3M49B3RniVU4CMBBEK3Qnaqn3RGiFM": {
+    "pool": "E9SY46QFZNympB6Ee2tR7TVcCPZbeiH7voWGcu1PykLr",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  },
+  "taoC6xyv2v8tDLcev4uaGUgV4vdQsWJrGft2kcBRrBY": {
+    "pool": "5Zntup4m2RafR98xKAo78vcBFeHE5M8TPxP7csjo32HP",
+    "pinnedAt": "2026-12-08T06:10:43.504Z",
+    "reason": "auto: top pool by 24h unique traders (56), raydium-clmm"
+  },
+  "zinc155BS4mSPk8GXQj4R5hkVDQXcW253pTYq5SGyfi": {
+    "pool": "8s2ohDW1MQUdqcw4dFJVBfcLbjXD2KNBFe6kGCyfBwAy",
+    "pinnedAt": "2026-12-08T06:01:59.740Z",
+    "reason": "seed: final backtest ObLoan.priceSource (uw_scratch_bt)"
+  }
+}
