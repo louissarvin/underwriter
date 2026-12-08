@@ -1,0 +1,167 @@
+{
+  "description": "Attested ModelRun and AttestationRecord rows for scripts/seed.ts. Backtest reports are loaded from reports/backtest-<config8>.json and checked against resultsHash.",
+  "modelRuns": [
+    {
+      "id": "cmxea91sc0001dsgq576zaai1",
+      "kind": "prereg",
+      "model": "uw-v1",
+      "configHash": "6233811c9ecb00eb0457c50b6b72b1407e7a7a8e897c3c172cfdb808694e4f32",
+      "planHash": "a8cd51f032823d3c26fb46b2be4609ba45046bfa98e8c0a365894c7121158af7",
+      "resultsHash": null,
+      "createdAt": "2026-12-08T05:52:52.044Z",
+      "report": {
+        "phase": "pre",
+        "status": "created",
+        "address": "8Gd97kpcU2hVYnfkbm9ATC9Qf2AsTXNg7c1bsZeY8EyT",
+        "explorer": "https://explorer.solana.com/address/8Gd97kpcU2hVYnfkbm9ATC9Qf2AsTXNg7c1bsZeY8EyT?cluster=devnet",
+        "nonceSeed": "prereg:pre:6233811c9ecb00eb0457c50b6b72b1407e7a7a8e897c3c172cfdb808694e4f32",
+        "signature": "fvhes9mi9mtUmokkhmTHCho7pyis6YLr7LpeTkpeR96PquPUZny7N36QAhYQ9nZKP9eyTzQjGPXEYuxNjaEvNiS",
+        "txExplorer": "https://explorer.solana.com/tx/fvhes9mi9mtUmokkhmTHCho7pyis6YLr7LpeTkpeR96PquPUZny7N36QAhYQ9nZKP9eyTzQjGPXEYuxNjaEvNiS?cluster=devnet"
+      }
+    },
+    {
+      "id": "cmxeaeezi0000g3gql2caiyo0",
+      "kind": "backtest",
+      "model": "uw-v1",
+      "configHash": "6233811c9ecb00eb0457c50b6b72b1407e7a7a8e897c3c172cfdb808694e4f32",
+      "planHash": "a8cd51f032823d3c26fb46b2be4609ba45046bfa98e8c0a365894c7121158af7",
+      "resultsHash": "73602e3720c884f725d7ede34b61973fc9307e2fa5924582cccb9f4adb2a2c50",
+      "createdAt": "2026-12-08T05:57:02.428Z",
+      "reportFile": "backtest-6233811c.json"
+    },
+    {
+      "id": "cmxeael880001kggq1mj3bhp2",
+      "kind": "prereg",
+      "model": "uw-v1",
+      "configHash": "6233811c9ecb00eb0457c50b6b72b1407e7a7a8e897c3c172cfdb808694e4f32",
+      "planHash": "a8cd51f032823d3c26fb46b2be4609ba45046bfa98e8c0a365894c7121158af7",
+      "resultsHash": "73602e3720c884f725d7ede34b61973fc9307e2fa5924582cccb9f4adb2a2c50",
+      "createdAt": "2026-12-08T05:57:10.520Z",
+      "report": {
+        "phase": "post",
+        "status": "created",
+        "address": "4Q6jHr4R7Q5MeXNdDu3WV4SLixCEdGkSdiA28StedwAJ",
+        "explorer": "https://explorer.solana.com/address/4Q6jHr4R7Q5MeXNdDu3WV4SLixCEdGkSdiA28StedwAJ?cluster=devnet",
+        "nonceSeed": "prereg:post:6233811c9ecb00eb0457c50b6b72b1407e7a7a8e897c3c172cfdb808694e4f32",
+        "signature": "4Pvjf1GPzsbKuuoHRCsATeRebLDpgnLzJ1AmBYkEUrLXGFXCWWSbL2dvTNKaJuCdp4zmnkC9ARTvzzhrrtcLbGrz",
+        "txExplorer": "https://explorer.solana.com/tx/4Pvjf1GPzsbKuuoHRCsATeRebLDpgnLzJ1AmBYkEUrLXGFXCWWSbL2dvTNKaJuCdp4zmnkC9ARTvzzhrrtcLbGrz?cluster=devnet"
+      }
+    },
+    {
+      "id": "cmxeb146f0001qzgnfh0w7a4a",
+      "kind": "prereg",
+      "model": "uw-v1.1",
+      "configHash": "692b9df2fe47e8338e57d472ffbdddc988208d25ad2027aac9da585a3cd1d20d",
+      "planHash": "081b76e4d11a0fddfd9399366148c34eb2630f26eb52fc36612e6ef2eed279ad",
+      "resultsHash": null,
+      "createdAt": "2026-12-08T06:14:41.511Z",
+      "report": {
+        "phase": "pre",
+        "status": "created",
+        "address": "FKFg8yhNtvgq7PaYaMHk5T9PXSRTcy5Lm8exepJepDbA",
+        "explorer": "https://explorer.solana.com/address/FKFg8yhNtvgq7PaYaMHk5T9PXSRTcy5Lm8exepJepDbA?cluster=devnet",
+        "nonceSeed": "prereg:pre:692b9df2fe47e8338e57d472ffbdddc988208d25ad2027aac9da585a3cd1d20d",
+        "signature": "5kTpFHYccad69LmBRBvphcj345eXBSvvieSXQekJaLwDYRXqHcR2qeE45wqsApNHWW68XtcdUPwg4Zanw5XEBZns",
+        "txExplorer": "https://explorer.solana.com/tx/5kTpFHYccad69LmBRBvphcj345eXBSvvieSXQekJaLwDYRXqHcR2qeE45wqsApNHWW68XtcdUPwg4Zanw5XEBZns?cluster=devnet"
+      }
+    },
+    {
+      "id": "cmxeb5dmd0000s8gncjhq3007",
+      "kind": "backtest",
+      "model": "uw-v1.1",
+      "configHash": "692b9df2fe47e8338e57d472ffbdddc988208d25ad2027aac9da585a3cd1d20d",
+      "planHash": "081b76e4d11a0fddfd9399366148c34eb2630f26eb52fc36612e6ef2eed279ad",
+      "resultsHash": "26dc78a580e3a9007bae9565d10f57652ba1fdc4619687ef2590237cd3424223",
+      "createdAt": "2026-12-08T06:18:00.373Z",
+      "reportFile": "backtest-692b9df2.json"
+    },
+    {
+      "id": "cmxeb5i8t0001cugnx154rsvn",
+      "kind": "prereg",
+      "model": "uw-v1.1",
+      "configHash": "692b9df2fe47e8338e57d472ffbdddc988208d25ad2027aac9da585a3cd1d20d",
+      "planHash": "081b76e4d11a0fddfd9399366148c34eb2630f26eb52fc36612e6ef2eed279ad",
+      "resultsHash": "26dc78a580e3a9007bae9565d10f57652ba1fdc4619687ef2590237cd3424223",
+      "createdAt": "2026-12-08T06:18:06.365Z",
+      "report": {
+        "phase": "post",
+        "status": "created",
+        "address": "E7591mvoLTUrg6eo71gprwocUkpgbNu55XFRv5dZjdUf",
+        "explorer": "https://explorer.solana.com/address/E7591mvoLTUrg6eo71gprwocUkpgbNu55XFRv5dZjdUf?cluster=devnet",
+        "nonceSeed": "prereg:post:692b9df2fe47e8338e57d472ffbdddc988208d25ad2027aac9da585a3cd1d20d",
+        "signature": "4oEtQaXxsT2Vgdg76pLgUAWZeG93uxBfKUrrsjTeSQKos7SStAq8zggQVzmLMDkt5YdX51kMckEBDuipdGs6Pv93",
+        "txExplorer": "https://explorer.solana.com/tx/4oEtQaXxsT2Vgdg76pLgUAWZeG93uxBfKUrrsjTeSQKos7SStAq8zggQVzmLMDkt5YdX51kMckEBDuipdGs6Pv93?cluster=devnet"
+      }
+    }
+  ],
+  "attestationRecords": [
+    {
+      "id": "cmxea91r50000dsgqsflpibja",
+      "cluster": "devnet",
+      "schemaName": "uw-model-prereg-v1",
+      "address": "8Gd97kpcU2hVYnfkbm9ATC9Qf2AsTXNg7c1bsZeY8EyT",
+      "nonce": "EWXZ4MQ8GzdcLa1qEwVKCpmwB65UjTJu8h3vhxF5giDN",
+      "signature": "fvhes9mi9mtUmokkhmTHCho7pyis6YLr7LpeTkpeR96PquPUZny7N36QAhYQ9nZKP9eyTzQjGPXEYuxNjaEvNiS",
+      "data": {
+        "model": "uw-v1",
+        "phase": "pre",
+        "created": "2026-12-08T05:52:50.603Z",
+        "config_sha256": "6233811c9ecb00eb0457c50b6b72b1407e7a7a8e897c3c172cfdb808694e4f32",
+        "results_sha256": "",
+        "eval_plan_sha256": "a8cd51f032823d3c26fb46b2be4609ba45046bfa98e8c0a365894c7121158af7"
+      },
+      "createdAt": "2026-12-08T05:52:52.000Z"
+    },
+    {
+      "id": "cmxeael7h0000kggqzy81yyc9",
+      "cluster": "devnet",
+      "schemaName": "uw-model-prereg-v1",
+      "address": "4Q6jHr4R7Q5MeXNdDu3WV4SLixCEdGkSdiA28StedwAJ",
+      "nonce": "AjYiNr2FgJ3trh9rRwy3AaTHhQbbWGpvjjLVZvKJoYES",
+      "signature": "4Pvjf1GPzsbKuuoHRCsATeRebLDpgnLzJ1AmBYkEUrLXGFXCWWSbL2dvTNKaJuCdp4zmnkC9ARTvzzhrrtcLbGrz",
+      "data": {
+        "model": "uw-v1",
+        "phase": "post",
+        "created": "2026-12-08T05:57:09.558Z",
+        "config_sha256": "6233811c9ecb00eb0457c50b6b72b1407e7a7a8e897c3c172cfdb808694e4f32",
+        "results_sha256": "73602e3720c884f725d7ede34b61973fc9307e2fa5924582cccb9f4adb2a2c50",
+        "eval_plan_sha256": "a8cd51f032823d3c26fb46b2be4609ba45046bfa98e8c0a365894c7121158af7"
+      },
+      "createdAt": "2026-12-08T05:57:10.491Z"
+    },
+    {
+      "id": "cmxeb144m0000qzgnxvmcedj7",
+      "cluster": "devnet",
+      "schemaName": "uw-model-prereg-v1",
+      "address": "FKFg8yhNtvgq7PaYaMHk5T9PXSRTcy5Lm8exepJepDbA",
+      "nonce": "Ff411xrHyy5QWNmW779t5NQj96XRnFjyWS3nQCrDzU6P",
+      "signature": "5kTpFHYccad69LmBRBvphcj345eXBSvvieSXQekJaLwDYRXqHcR2qeE45wqsApNHWW68XtcdUPwg4Zanw5XEBZns",
+      "data": {
+        "model": "uw-v1.1",
+        "phase": "pre",
+        "created": "2026-12-08T06:14:38.198Z",
+        "config_sha256": "692b9df2fe47e8338e57d472ffbdddc988208d25ad2027aac9da585a3cd1d20d",
+        "results_sha256": "",
+        "eval_plan_sha256": "081b76e4d11a0fddfd9399366148c34eb2630f26eb52fc36612e6ef2eed279ad"
+      },
+      "createdAt": "2026-12-08T06:14:41.444Z"
+    },
+    {
+      "id": "cmxeb5i800000cugng006cr8s",
+      "cluster": "devnet",
+      "schemaName": "uw-model-prereg-v1",
+      "address": "E7591mvoLTUrg6eo71gprwocUkpgbNu55XFRv5dZjdUf",
+      "nonce": "EcTzsFwUsZ1XFjVbCMzbZqS9Q9w4fJcD7EBXHnWpWpzT",
+      "signature": "4oEtQaXxsT2Vgdg76pLgUAWZeG93uxBfKUrrsjTeSQKos7SStAq8zggQVzmLMDkt5YdX51kMckEBDuipdGs6Pv93",
+      "data": {
+        "model": "uw-v1.1",
+        "phase": "post",
+        "created": "2026-12-08T06:18:05.194Z",
+        "config_sha256": "692b9df2fe47e8338e57d472ffbdddc988208d25ad2027aac9da585a3cd1d20d",
+        "results_sha256": "26dc78a580e3a9007bae9565d10f57652ba1fdc4619687ef2590237cd3424223",
+        "eval_plan_sha256": "081b76e4d11a0fddfd9399366148c34eb2630f26eb52fc36612e6ef2eed279ad"
+      },
+      "createdAt": "2026-12-08T06:18:06.335Z"
+    }
+  ]
+}
