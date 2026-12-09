@@ -1,0 +1,27 @@
+# Secrets: never bake into an image
+.env
+.env.*
+.attester*
+*.pem
+*.key
+
+# Build and tooling output
+node_modules
+prisma/generated
+coverage*
+dist
+.git
+.gitignore
+.vscode
+.claude
+memory
+Dockerfile*
+docker-compose*
+.dockerignore
+README.md
+LICENSE
+
+# Not needed at runtime (reports/code-v1 stays: verify:prereg hashes the pinned v1 code)
+reports/archive
+test
+**/*.test.ts
