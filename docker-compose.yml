@@ -1,0 +1,48 @@
+# One command demo: JWT_SECRET=$(openssl rand -hex 32) docker compose up --build
+# Then open http://localhost:3700/docs
+# POSTGRES_PASSWORD defaults to "underwriter" for local use only; on any shared host set it (hex, no URL-special chars).
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: underwriter
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-underwriter}
+      POSTGRES_DB: underwriter
+    # Loopback only: Docker's published ports bypass host firewalls such as ufw
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U underwriter"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    # Non-destructive: pending migrations, idempotent seed from committed reports, then Offerbook loans (FIXTURES=1 replays the
+    # committed 2026-12-08 snapshot offline; FIXTURES=0 reads mainnet). If the sync fails, /ready stays 503 until the worker retries.
+    command: ["sh", "-c", "bun run db:deploy && bun run db:seed && (bun run db:sync || echo 'offerbook sync failed, worker will retry') && exec bun index.ts"]
+    environment:
+      NODE_ENV: production
+      APP_PORT: "3700"
+      DATABASE_URL: postgresql://underwriter:${POSTGRES_PASSWORD:-underwriter}@postgres:5432/underwriter?schema=public
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET, e.g. JWT_SECRET=$(openssl rand -hex 32) docker compose up}
+      FIXTURES: ${FIXTURES:-1}
+      HISTORY_PIN_MODE: readonly
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3200}
+      SIWS_DOMAIN: ${SIWS_DOMAIN:-localhost:3200}
+      WORKERS_ENABLED: ${WORKERS_ENABLED:-1}
+      COINGECKO_API_KEY: ${COINGECKO_API_KEY:-}
+      HELIUS_API_KEY: ${HELIUS_API_KEY:-}
+      JUPITER_API_KEY: ${JUPITER_API_KEY:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    ports:
+      - "3700:3700"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
