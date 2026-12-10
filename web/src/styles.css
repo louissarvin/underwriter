@@ -1,0 +1,234 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+@custom-variant hover-hover (@media (hover: hover) { &:hover });
+
+:root {
+  --paper: #f7f6f2;
+  --surface: #ffffff;
+  --panel: #f0eee8;
+  --ink: #15171a;
+  --cobalt: #1e40c8;
+  --cobalt-soft: #e4eaff;
+  --pass: #166b3f;
+  --watch: #8a5a00;
+  --fail: #a8380a;
+  --sky: #cde7ff;
+  --mint: #cff3e4;
+  --sand: #f6e7c8;
+  --tint: color-mix(in srgb, var(--cobalt-soft) 42%, #fff);
+  color-scheme: light;
+}
+
+.dark,
+[data-theme='dark'] {
+  --paper: #0b0d12;
+  --surface: #12151c;
+  --panel: #1a1e27;
+  --ink: #f3f4f6;
+  --cobalt: #7b93ff;
+  --cobalt-soft: #1c2550;
+  --pass: #3fcf8e;
+  --watch: #f2b84b;
+  --fail: #ff6b4a;
+  --tint: #151a26;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --paper: #f7f6f2;
+  --surface: #ffffff;
+  --panel: #f0eee8;
+  --ink: #15171a;
+  --cobalt: #1e40c8;
+  --cobalt-soft: #e4eaff;
+  --pass: #166b3f;
+  --watch: #8a5a00;
+  --fail: #a8380a;
+  --tint: color-mix(in srgb, var(--cobalt-soft) 42%, #fff);
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans:
+    'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-1: color-mix(in srgb, var(--ink) 90%, transparent);
+  --color-ink-2: color-mix(in srgb, var(--ink) 65%, transparent);
+  --color-ink-3: color-mix(in srgb, var(--ink) 62%, transparent);
+  --color-ink-4: color-mix(in srgb, var(--ink) 50%, transparent);
+  --color-line: color-mix(in srgb, var(--ink) 6%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--ink) 10%, transparent);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-pass: var(--pass);
+  --color-watch: var(--watch);
+  --color-fail: var(--fail);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-sand: var(--sand);
+  --color-tint: var(--tint);
+  --color-night: #0f1115;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-panel: 32px;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    transition: background-color 0.4s var(--ease-out-quint);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    position: relative;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  ::selection {
+    background: var(--cobalt-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .t-display {
+    font-size: clamp(2.5rem, 7.2vw, 4.75rem);
+    line-height: 1.08;
+    font-weight: 550;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .t-section {
+    font-size: clamp(2.25rem, 5.6vw, 3.75rem);
+    line-height: 1.08;
+    font-weight: 550;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .t-h1 {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .t-h2 {
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .t-h3 {
+    font-size: 1.25rem;
+    line-height: 1.35;
+    font-weight: 450;
+    letter-spacing: -0.02em;
+  }
+  .t-lead {
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+  .t-meta {
+    font-size: 0.875rem;
+    line-height: 1.3;
+    font-weight: 450;
+    letter-spacing: 0;
+  }
+  .t-eyebrow {
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--cobalt);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+  .mono {
+    font-family: var(--font-mono);
+    letter-spacing: -0.02em;
+  }
+  .section-pad {
+    padding-block: 72px;
+  }
+  @media (min-width: 768px) {
+    .section-pad {
+      padding-block: 120px;
+    }
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 48px;
+    }
+  }
+  .theme-fade {
+    transition:
+      background-color 0.4s var(--ease-out-quint),
+      color 0.4s var(--ease-out-quint),
+      border-color 0.4s var(--ease-out-quint);
+  }
+  .skeleton {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    border-radius: 8px;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
