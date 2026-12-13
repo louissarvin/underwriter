@@ -4,7 +4,7 @@
  * an unknown value is null with a reason, never 0.
  */
 import type { Address } from '@solana/kit';
-import { nowDate } from '../clock.ts';
+import { isFrozenClock, nowDate } from '../clock.ts';
 import { COLD_COST, coldGuard, type ColdDenial } from '../coingecko/budget.ts';
 import { ProvenanceCollector, type Provenance } from '../coingecko/provenance.ts';
 import { jupLendFor, type JupLendBenchmark } from '../jupiter/lendVaults.ts';
@@ -315,6 +315,7 @@ const similarPart = async (mint: string, o: OfferJson, sizing: Part<OfferSizing>
 const RATE_CARD_MIN_USD = 10;
 const RATE_CARD_MAX_USD = 10_000_000;
 const RATE_CARD_DEFAULT_USD = 1_000;
+const REPLAY = isFrozenClock();
 
 /** Assembles the view. Resolves null data sections instead of throwing; only the offer read itself can fail the call. */
 export const buildOfferView = async (
@@ -403,8 +404,9 @@ export const buildOfferView = async (
           )
     );
     const cardP = sizingP.then((s) => {
-      // Power-of-two bucket on the book's curve: offers of similar size share one cached card (pre-warmed by keep-warm)
-      const usd = cardPrincipalBucket(s.data ? Math.min(RATE_CARD_MAX_USD, Math.max(RATE_CARD_MIN_USD, s.data.remainingPrincipalUsd)) : RATE_CARD_DEFAULT_USD);
+      // Power-of-two bucket on the book's curve: offers of similar size share one cached card (pre-warmed by keep-warm).
+      // Replay asks at the recorded card size, since Offerbook recommendations were recorded there and not per bucket.
+      const usd = REPLAY || !s.data ? RATE_CARD_DEFAULT_USD : cardPrincipalBucket(Math.min(RATE_CARD_MAX_USD, Math.max(RATE_CARD_MIN_USD, s.data.remainingPrincipalUsd)));
       return timed(
         'rate card',
         deps.rateCard(mint, usd, deps.bookAnchor(mint)).then(

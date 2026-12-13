@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, setSystemTime, test } from 'bun:test';
-import { cardTargets, clearScoredBookCache, rowDollars, filterRows, getScoredBook, pageOf, rowGate, sortRows, warmPolicy, type BookRow, type ScoredBook } from './book.ts';
+import { cardTargets, clearScoredBookCache, mintFreshness, rowDollars, filterRows, getScoredBook, pageOf, rowGate, sortRows, warmPolicy, type BookRow, type ScoredBook } from './book.ts';
 
 const row = (offer: string, edge: number | null, verdict: BookRow['verdict'], status: BookRow['status'] = 'priced', symbol: string | null = 'BONK'): BookRow =>
   ({ offer, edge, verdict, status, symbol, collateralMint: 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263' }) as unknown as BookRow;
@@ -201,3 +201,22 @@ describe('rate card pre-warm targets', () => {
     ]);
   });
 });
+
+describe('mintFreshness: priced rows never vanish while a mint re-warms', () => {
+  const M = 60_000;
+  const H = 3600_000;
+  test('live: fresh inside the ready and context limits, stale (still priced) up to 3 h, then cold', () => {
+    expect(mintFreshness({ readyAgeMs: 30 * M, contextAgeMs: 30 * M, replay: false })).toBe('fresh');
+    // The old stall: 55 to 60 min after a curve, re-warms returned the same cached curve and the mint stayed unpriced
+    expect(mintFreshness({ readyAgeMs: 57 * M, contextAgeMs: 57 * M, replay: false })).toBe('stale');
+    expect(mintFreshness({ readyAgeMs: 10 * M, contextAgeMs: 2.5 * H, replay: false })).toBe('stale');
+    expect(mintFreshness({ readyAgeMs: 3.1 * H, contextAgeMs: 30 * M, replay: false })).toBe('cold');
+    expect(mintFreshness({ readyAgeMs: null, contextAgeMs: 1 * M, replay: false })).toBe('cold');
+    expect(mintFreshness({ readyAgeMs: 1 * M, contextAgeMs: null, replay: false })).toBe('cold');
+  });
+  test('replay: a warmed mint stays fresh however long the process runs', () => {
+    for (const age of [57 * M, 2.5 * H, 3.5 * H, 30 * 24 * H]) expect(mintFreshness({ readyAgeMs: age, contextAgeMs: age, replay: true })).toBe('fresh');
+    expect(mintFreshness({ readyAgeMs: null, contextAgeMs: null, replay: true })).toBe('cold');
+  });
+});
+

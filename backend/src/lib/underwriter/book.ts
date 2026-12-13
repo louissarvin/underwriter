@@ -16,13 +16,15 @@ import { getOpenOffers, STABLE_MINTS, type OpenOfferView } from '../offerbook/st
 import { readOfferbookAsOf } from '../offerbook/sync.ts';
 import { inBackground, JupiterBusyError } from '../jupiter/client.ts';
 import { sleep } from '../../utils/miscUtils.ts';
-import { ATTRIBUTION, calibrationInfo, curveAgeMs, getHaircut, getMintContext, MODEL_LABEL, ModelWarmingError, peekMintContext, rateCardFor, cardPrincipalBucket, rugModelState, termSim, warmUniverseFor, type MintContext } from './engine.ts';
+import { ATTRIBUTION, calibrationInfo, curveAgeMs, getHaircut, getMintContext, mintContextAgeMs, MODEL_LABEL, ModelWarmingError, peekMintContext, rateCardFor, cardPrincipalBucket, rugModelState, termSim, warmUniverseFor, type MintContext } from './engine.ts';
 import { loadFeeProfiles, offerFeeTag, type FeeTag } from './feeTag.ts';
 import { mapLimit, TIMED_OUT, within } from './limits.ts';
 import { calibratedPd, loadLiveModel, type LiveModel } from './liveModel.ts';
 import { countVerdicts, verdictFor, type PriceVerdict, type RiskFlag, type Verdict } from './verdict.ts';
 
 const CONTEXT_MAX_AGE_MS = 2 * 3600_000; // vol and overlays move slowly; LTV uses a 30 s live price
+// Past the fresh limits a mint keeps being priced from its cached context and curve, up to this age, while one re-warm runs
+const SERVE_MAX_AGE_MS = 3 * 3600_000;
 const WARM_CONCURRENCY = 3;
 const CREDITS_PER_COLD_MINT = 12;
 // A page answers within this; mints still warming show as pending and fill on later requests (boot warm-up does the rest)
@@ -179,7 +181,22 @@ export const bookAnchorFor = (mint: string): number | undefined => ready.get(min
 const failed = new Map<string, { err: string; at: number }>();
 const warming = new Map<string, Promise<WarmOutcome>>();
 const FAIL_RETRY_MS = 10 * 60_000;
-const READY_MAX_AGE_MS = 55 * 60_000; // inside the engine's 60 min curve TTL, so rows never quote Jupiter inline
+const READY_MAX_AGE_MS = 55 * 60_000; // re-warm after this; rows price on the cached curve, never quoting Jupiter inline
+// A re-warm re-quotes curves older than this, so the mint comes back fresh for a while instead of at its limit
+const REWARM_CURVE_MAX_AGE_MS = 45 * 60_000;
+
+export type MintFreshness = 'fresh' | 'stale' | 'cold';
+
+/**
+ * Pure: fresh mints price as is; stale ones price from the cached context and curve while one re-warm runs; cold ones
+ * wait for a warm. Replay never ages: its data is recorded, so the first warm stays valid for the life of the process.
+ */
+export const mintFreshness = (s: { readyAgeMs: number | null; contextAgeMs: number | null; replay: boolean }): MintFreshness => {
+  if (s.readyAgeMs === null || s.contextAgeMs === null) return 'cold';
+  if (s.replay) return 'fresh';
+  if (s.readyAgeMs < READY_MAX_AGE_MS && s.contextAgeMs < CONTEXT_MAX_AGE_MS) return 'fresh';
+  return s.readyAgeMs < SERVE_MAX_AGE_MS && s.contextAgeMs < SERVE_MAX_AGE_MS ? 'stale' : 'cold';
+};
 
 export type WarmOutcome = 'ready' | 'failed' | 'budget' | 'busy';
 
@@ -200,7 +217,7 @@ const warmMint = (mint: string, anchor: number, opts: WarmOpts = {}): Promise<Wa
       // A rebuild spends credits whether the context is missing or only older than ctxAge
       if (!peekMintContext(mint, ctxAge)) await assertCreditFloor(CREDITS_PER_COLD_MINT);
       const ctx = await getMintContext(mint, { maxAgeMs: ctxAge });
-      await getHaircut(ctx, anchor, { anchorUsd: anchor, maxCurveAgeMs: opts.maxCurveAgeMs });
+      await getHaircut(ctx, anchor, { anchorUsd: anchor, maxCurveAgeMs: opts.maxCurveAgeMs ?? (REPLAY ? Infinity : REWARM_CURVE_MAX_AGE_MS) });
       // Age the entry by the curve's real age, so a cached curve never reads as fresher than it is
       ready.set(mint, { anchor, at: Date.now() - (curveAgeMs(mint, anchor) ?? 0) });
       failed.delete(mint);
@@ -217,10 +234,14 @@ const warmMint = (mint: string, anchor: number, opts: WarmOpts = {}): Promise<Wa
   return p;
 };
 
-const isReady = (mint: string): boolean => {
+const freshnessOf = (mint: string): MintFreshness => {
   const r = ready.get(mint);
-  return !!r && Date.now() - r.at < READY_MAX_AGE_MS && !!peekMintContext(mint, CONTEXT_MAX_AGE_MS);
+  return mintFreshness({ readyAgeMs: r ? Date.now() - r.at : null, contextAgeMs: mintContextAgeMs(mint), replay: REPLAY });
 };
+const isReady = (mint: string): boolean => freshnessOf(mint) === 'fresh';
+const isServable = (mint: string): boolean => freshnessOf(mint) !== 'cold';
+/** The cached context a servable mint prices from, whatever its age. */
+const servedContext = (mint: string): MintContext | undefined => (isServable(mint) ? peekMintContext(mint, Infinity) : undefined);
 
 interface Sized {
   o: OpenOfferView;
@@ -292,7 +313,8 @@ const priceRow = async (s: Sized, ctx: MintContext, lm: LiveModel): Promise<Book
   const days = row.termDays;
   const remainingShare = s.principalUi > 0 ? s.remainingUi / s.principalUi : 1;
   const sizeUsd = Math.max(1, row.collateralUsd * remainingShare);
-  const haircut = await getHaircut(ctx, sizeUsd, { anchorUsd: ready.get(s.mint)?.anchor });
+  // The warm step cached this curve; a stale one is served rather than re-quoted on the request path
+  const haircut = await getHaircut(ctx, sizeUsd, { anchorUsd: ready.get(s.mint)?.anchor, maxCurveAgeMs: REPLAY ? Infinity : SERVE_MAX_AGE_MS });
   const sim = termSim(ctx, days);
   const sizePrincipalUsd = Math.max(1, s.remainingUi * (s.principalPrice as number));
   const rule = makeDefaultRule(lm.behaviour, { principalUsd: sizePrincipalUsd, days });
@@ -743,7 +765,9 @@ const computeScoredBook = async (q: ScoreOpts): Promise<ScoredBook> => {
     warnings.push(`${fundingUnknown.length} of ${open.length} open offers are not scored: their escrow funding could not be checked at the last sync`);
   }
   const cold = mints.filter(({ mint }) => !isReady(mint) && !recentlyFailed(mint)).slice(0, REPLAY ? undefined : (q.maxColdMints ?? DEFAULT_MAX_COLD_MINTS));
-  const policy = warmPolicy({ replay: REPLAY, model: REPLAY ? 'ready' : rugModelState(), cold: cold.length, ready: mints.filter(({ mint }) => isReady(mint)).length });
+  const stale = mints.filter(({ mint }) => freshnessOf(mint) === 'stale').length;
+  const policy = warmPolicy({ replay: REPLAY, model: REPLAY ? 'ready' : rugModelState(), cold: cold.length, ready: mints.filter(({ mint }) => isServable(mint)).length });
+  if (stale) warnings.push(`${stale} collateral mints are priced on market data up to ${SERVE_MAX_AGE_MS / 3600_000} h old while it refreshes`);
   if (policy === 'model_warming') {
     // No context can be built before the cohort universe: start it, answer now with pending rows, spend nothing per mint
     warmUniverseFor().catch(() => undefined);
@@ -765,7 +789,7 @@ const computeScoredBook = async (q: ScoreOpts): Promise<ScoredBook> => {
     // The solvers are CPU bound; yield so /health and other requests are not starved
     if (i > 0 && i % YIELD_EVERY === 0) await yieldToLoop();
     const s = sized[i];
-    const ctx = isReady(s.mint) ? peekMintContext(s.mint, CONTEXT_MAX_AGE_MS) : undefined;
+    const ctx = servedContext(s.mint);
     if (!ctx) {
       const f = failed.get(s.mint);
       rows.push(f ? { ...baseRow(s, undefined), status: 'error', error: f.err } : baseRow(s, undefined));

@@ -358,6 +358,8 @@ export const getMintContext = (mint: string, opts: { maxAgeMs?: number } = {}): 
 };
 
 export const peekMintContext = (mint: string, maxAgeMs = CONTEXT_TTL_MS): MintContext | undefined => contexts.peek(mint, maxAgeMs);
+/** Age of the cached context for a mint whatever its age, or null when none is cached. */
+export const mintContextAgeMs = (mint: string): number | null => contexts.stale(mint)?.ageMs ?? null;
 export const isContextLoading = (mint: string): boolean => contexts.isLoading(mint);
 
 export interface TermSim {

@@ -54,10 +54,12 @@ const main = async (): Promise<void> => {
   const out: Record<string, { status: number; sha256: string; asOf: string | null }> = {};
   for (const url of urls) {
     const res = await app.inject({ method: 'GET', url });
-    const body = res.json() as { data?: { asOf?: string } | null };
+    const body = res.json() as { data?: { asOf?: string; updatedAt?: string; page?: { snapshotAt?: string } } | null };
+    // When this server computed the response (wall clock by design, it ages a stale copy); everything else must match
+    const data = body.data ? { ...body.data, updatedAt: undefined, page: body.data.page ? { ...body.data.page, snapshotAt: undefined } : undefined } : body.data;
     out[url] = {
       status: res.statusCode,
-      sha256: createHash('sha256').update(canonicalJson(body)).digest('hex'),
+      sha256: createHash('sha256').update(canonicalJson({ ...body, data })).digest('hex'),
       asOf: body.data?.asOf ?? null,
     };
   }

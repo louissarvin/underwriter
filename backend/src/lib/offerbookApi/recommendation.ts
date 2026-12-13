@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { cached, SOURCE_BASE, TTL } from '../coingecko/cache.ts';
+import { FixtureMissingError } from '../coingecko/fixtures.ts';
 import type { Provenance } from '../coingecko/provenance.ts';
 import { HttpError } from '../jupiter/client.ts';
 import { assertMint } from '../market/liquidity.ts';
@@ -85,6 +86,8 @@ export const getOfferbookRecommendation = async (
     if (!parsed.success) return { ok: false, recommendation: null, error: 'unexpected response shape', fetchedAt: r.fetchedAt, provenance: r.provenance };
     return { ok: true, recommendation: parsed.data, error: null, fetchedAt: r.fetchedAt, provenance: r.provenance };
   } catch (err) {
+    // Replay records only some (mint, term, principal) combinations; say so instead of the fixture key
+    if (err instanceof FixtureMissingError) return { ok: false, recommendation: null, error: 'Not in the recorded data set (FIXTURES=1)', fetchedAt: null, provenance: null };
     return { ok: false, recommendation: null, error: err instanceof Error ? err.message.slice(0, 200) : 'failed', fetchedAt: null, provenance: null };
   }
 };
