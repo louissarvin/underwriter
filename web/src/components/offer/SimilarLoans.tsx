@@ -69,6 +69,8 @@ function VerdictRow({
 export function SimilarBody({ d }: { d: SimilarData }) {
   const r = d.realizedApyCappedPrincipalWeighted
   const v = d.byPriceVerdictAtOrigin
+  // A $0 loss is a default that was fully recovered, not a loss to list
+  const examples = d.examples.filter((e) => (e.lossUsd ?? 0) > 0)
   return (
     <div className="flex flex-col gap-5">
       <p className="text-[17px] leading-snug text-ink-2">
@@ -91,11 +93,11 @@ export function SimilarBody({ d }: { d: SimilarData }) {
           .
         </p>
       ) : null}
-      {d.examples.length > 0 ? (
+      {examples.length > 0 ? (
         <div>
           <p className="t-meta text-ink-3">Biggest losses among them</p>
           <ul className="mt-2 flex flex-col divide-y divide-line">
-            {d.examples.slice(0, 3).map((e) => {
+            {examples.slice(0, 3).map((e) => {
               const text = `${e.symbol ?? 'Unknown'}, ${dateOnly(e.createdAt)}, ${usd(e.principalUsd, true)}, lost ${usd(e.lossUsd)}`
               return (
                 <li key={e.pubkey} className="num py-2 text-[14px]">

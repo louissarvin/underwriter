@@ -25,22 +25,36 @@ function Picker({ onDone }: { onDone: () => void }) {
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  // The wallet code loads on first open so it never weighs on the first page load
+  const [failed, setFailed] = useState(false)
+
+  // The wallet code loads on first open so it never weighs on the first page load.
+  // A stale tab after a redeploy cannot find the old chunk, so a failure or a long wait says so.
   useEffect(() => {
     let off: (() => void) | undefined
     let live = true
-    void import('@/lib/wallet/connect').then((m) => {
-      if (!live) return
-      const read = () => {
-        setWallets(m.detectWallets())
-        setSkipped(m.unsupportedWalletCount())
-      }
-      read()
-      setMod(m)
-      off = m.onWalletsChange(read)
-    })
+    let loaded = false
+    const timer = setTimeout(() => {
+      if (live && !loaded) setFailed(true)
+    }, 10_000)
+    import('@/lib/wallet/connect').then(
+      (m) => {
+        if (!live) return
+        loaded = true
+        const read = () => {
+          setWallets(m.detectWallets())
+          setSkipped(m.unsupportedWalletCount())
+        }
+        read()
+        setMod(m)
+        off = m.onWalletsChange(read)
+      },
+      () => {
+        if (live) setFailed(true)
+      },
+    )
     return () => {
       live = false
+      clearTimeout(timer)
       off?.()
     }
   }, [])
@@ -73,7 +87,21 @@ function Picker({ onDone }: { onDone: () => void }) {
         You sign one message to prove the address is yours. No transaction, no
         funds.
       </p>
-      {!mod ? (
+      {failed && !mod ? (
+        <div role="alert" className="flex flex-col items-start gap-2 px-4 py-3">
+          <p className="text-sm text-ink-2">
+            Couldn&rsquo;t load the wallet code. The site may have updated since
+            this page opened.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="h-9 rounded-full bg-line px-4 text-sm font-medium text-ink hover-hover:bg-line-strong"
+          >
+            Reload the page
+          </button>
+        </div>
+      ) : !mod ? (
         <p className="t-meta px-4 py-3 text-ink-3">Looking for wallets</p>
       ) : wallets.length === 0 ? (
         <p className="px-4 py-3 text-sm text-ink-2">
