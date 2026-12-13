@@ -14,6 +14,7 @@ import { Card, Rows } from '@/components/ui/Facts'
 import { BrowserVerified } from '@/components/offer/BrowserVerified'
 import { similarSchema } from '@/lib/api/similar'
 import { SimilarBody } from '@/components/offer/SimilarLoans'
+import { OfferMeta } from '@/components/offer/OfferMeta'
 import { PdNote } from '@/components/offer/PdNote'
 import { PriceCheck } from '@/components/offer/PriceCheck'
 import { RateCard } from '@/components/offer/RateCard'
@@ -280,25 +281,13 @@ function Loaded({ v }: { v: OfferView }) {
         }
         title={v.collateral.symbol ?? 'Unknown collateral'}
         sub={
-          <div className="flex flex-col gap-1.5">
-            <p className="t-meta text-ink-3">
-              Offer <CopyAddress value={o.pubkey} />
-            </p>
-            <p className="t-meta text-ink-3">
-              Prices from Coingecko onchain data.
-            </p>
-            {v.collateral.mint ? (
-              <p className="t-meta text-ink-3">
-                Collateral mint <CopyAddress value={v.collateral.mint} />{' '}
-                <Link
-                  to="/collateral/$mint"
-                  params={{ mint: v.collateral.mint }}
-                  className="ml-1 text-cobalt underline-offset-4 hover-hover:underline"
-                >
-                  All {v.collateral.symbol ?? 'collateral'} loans and offers
-                </Link>
-              </p>
-            ) : null}
+          <div className="flex flex-col gap-4">
+            <OfferMeta
+              offerId={o.pubkey}
+              mint={v.collateral.mint}
+              symbol={v.collateral.symbol}
+              asOf={v.offerSource.asOf}
+            />
             {v.offerSource.fallback ? (
               <p
                 role="status"
@@ -307,11 +296,6 @@ function Loaded({ v }: { v: OfferView }) {
                 Snapshot fallback: the live chain read failed, so this offer is
                 from the saved snapshot as of {dateTime(v.offerSource.asOf)}.
                 {v.offerSource.reason ? ` ${v.offerSource.reason}` : ''}
-              </p>
-            ) : v.offerSource.source === 'snapshot' ? (
-              <p className="t-meta mt-2 text-ink-3">
-                Offer read from a saved snapshot as of{' '}
-                {dateTime(v.offerSource.asOf)}.
               </p>
             ) : null}
             {v.partial ? (

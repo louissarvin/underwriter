@@ -7,8 +7,8 @@ import { gateScope } from '@/lib/api/gates'
 import { GatePill, VerdictPill } from '@/components/ui/Pills'
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui/States'
 import { humanChecks } from '@/lib/attest'
-import { safeExplorerUrl } from '@/lib/solana'
-import { age, int } from '@/utils/format'
+import { safeExplorerUrl, shortAddr } from '@/lib/solana'
+import { age, dateOnly, int, pct } from '@/utils/format'
 import { cnm } from '@/utils/style'
 
 const shell =
@@ -78,7 +78,7 @@ export function VerdictList({
           )
         })}
       </ul>
-      <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4">
+      <div className="mt-auto flex flex-col gap-2 border-t border-line pt-4">
         {gates.pending ? (
           <span className="t-meta text-ink-3">
             Live gate checks are still running
@@ -86,12 +86,17 @@ export function VerdictList({
         ) : (
           <>
             <span className="t-meta text-ink-3">Live gate, {gates.scope}</span>
-            {(['clean', 'caution', 'block'] as const).map((g) => (
-              <span key={g} className="inline-flex items-center gap-1">
-                <GatePill gate={g} />
-                <span className="num t-meta">{int(gates.counts[g])}</span>
-              </span>
-            ))}
+            <div className="grid grid-cols-3 gap-2">
+              {(['clean', 'caution', 'block'] as const).map((g) => (
+                <span
+                  key={g}
+                  className="inline-flex flex-col items-start gap-1"
+                >
+                  <GatePill gate={g} />
+                  <span className="num t-meta">{int(gates.counts[g])}</span>
+                </span>
+              ))}
+            </div>
           </>
         )}
       </div>
@@ -163,8 +168,41 @@ export function AttestMini({
               </li>
             ))}
           </ul>
+          {a.rating ? (
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-4">
+              <div>
+                <dt className="t-meta text-ink-3">7 day break-even</dt>
+                <dd className="num text-[15px] font-medium">
+                  {pct(a.rating.break_even_apy7, 1)}
+                </dd>
+              </div>
+              <div>
+                <dt className="t-meta text-ink-3">7 day max LTV</dt>
+                <dd className="num text-[15px] font-medium">
+                  {pct(a.rating.max_ltv7_bps / 1e4, 0)}
+                </dd>
+              </div>
+              <div>
+                <dt className="t-meta text-ink-3">Expires</dt>
+                <dd className="num text-[15px] font-medium">
+                  {a.expiry
+                    ? dateOnly(new Date(a.expiry * 1000).toISOString())
+                    : 'n/a'}
+                </dd>
+              </div>
+              <div>
+                <dt className="t-meta text-ink-3">Signer</dt>
+                <dd className="mono text-[13px] font-medium">
+                  {a.signer ? shortAddr(a.signer) : 'n/a'}
+                </dd>
+              </div>
+            </dl>
+          ) : null}
           <div className="t-meta mt-auto flex flex-col gap-0.5 border-t border-line pt-4 text-ink-3">
-            <span>
+            <span className="inline-flex items-center gap-1.5">
+              {a.stale ? (
+                <span aria-hidden className="size-1.5 rounded-full bg-watch" />
+              ) : null}
               Rated {age(a.ageSec)} ago{a.stale ? ', stale' : ''}
             </span>
             {explorer ? (

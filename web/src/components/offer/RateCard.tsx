@@ -50,7 +50,15 @@ function Fig({ label, value }: { label: string; value: string }) {
 }
 
 /** Break-even by term at the LTV nearest the offer's own, drawn to scale. */
-function TermBars({ view, ltv }: { view: OfferView; ltv: number | null }) {
+function TermBars({
+  view,
+  ltv,
+  compact = false,
+}: {
+  view: OfferView
+  ltv: number | null
+  compact?: boolean
+}) {
   const card = view.rateCard.data
   if (!card || ltv === null)
     return (
@@ -78,7 +86,10 @@ function TermBars({ view, ltv }: { view: OfferView; ltv: number | null }) {
     <div>
       <p className="t-meta text-ink-3">Break-even APY by term</p>
       <div
-        className="mt-2 flex h-20 items-end gap-2"
+        className={cnm(
+          'mt-2 flex items-end gap-2',
+          compact ? 'h-[60px]' : 'h-20',
+        )}
         role="img"
         aria-label={`Break-even APY by term: ${cols.map((c) => `${c.days} days ${apyText(c.v)}`).join(', ')}`}
       >
@@ -96,7 +107,9 @@ function TermBars({ view, ltv }: { view: OfferView; ltv: number | null }) {
                 </span>
                 <div
                   className="w-full rounded-md bg-cobalt/85"
-                  style={{ height: `${Math.max(6, (c.v / max) * 52)}px` }}
+                  style={{
+                    height: `${Math.max(6, (c.v / max) * (compact ? 34 : 52))}px`,
+                  }}
                 />
               </>
             )}
@@ -113,11 +126,14 @@ export function RateCard({
   row,
   view,
   viewFailed = false,
+  compact = false,
   className,
 }: {
   row: BookRow | null
   view?: OfferView | null
   viewFailed?: boolean
+  /** The home hero: 2x2 figures, one-line base rate, shorter chart. */
+  compact?: boolean
   className?: string
 }) {
   const p = view?.pricing.data ?? null
@@ -184,14 +200,24 @@ export function RateCard({
         <Big label="Offered APY" value={apy} />
         <Big label="Break-even APY" value={be} accent />
       </div>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 border-t border-line pt-5">
-        <Fig label="Default prob." value={pct(pd, 2)} />
+      <div
+        className={cnm(
+          'grid grid-cols-2 gap-x-4 gap-y-4 border-t border-line pt-5',
+        )}
+      >
+        <Fig label="Default probability" value={pct(pd, 2)} />
         <Fig label="Expected loss" value={lossText(el)} />
         <Fig label="Max LTV" value={pct(maxLtv, 0)} />
         <Fig label="Offer LTV" value={pct(ltv, 0)} />
       </div>
+      {compact && similar ? (
+        <p className="t-meta num whitespace-nowrap text-ink-2">
+          Similar past loans: {int(similar.defaults)} of {int(similar.n)}{' '}
+          defaulted
+        </p>
+      ) : null}
       {view ? (
-        <TermBars view={view} ltv={ltv} />
+        <TermBars view={view} ltv={ltv} compact={compact} />
       ) : viewFailed ? (
         <p className="t-meta text-ink-3">
           The term breakdown could not load for this offer.
@@ -205,7 +231,7 @@ export function RateCard({
           </p>
         </div>
       )}
-      {similar ? (
+      {!compact && similar ? (
         <p className="t-meta text-ink-2">
           {int(similar.defaults)} of {int(similar.n)} similar past loans
           defaulted

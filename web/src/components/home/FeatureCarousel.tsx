@@ -5,21 +5,29 @@ import {
   useMotionValue,
   useMotionValueEvent,
 } from 'motion/react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Copy } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { headlinePd, lossText } from '@/lib/pd'
 import { gateScope } from '@/lib/api/gates'
 import { Panel } from '@/components/layout/Panel'
 import { ScrollHeading } from '@/components/motion/ScrollHeading'
-import { GatePill } from '@/components/ui/Pills'
+import {
+  BlinkVisual,
+  GateVisual,
+  GaugeVisual,
+  Glow,
+  PathsVisual,
+  SealVisual,
+  YieldVisual,
+} from '@/components/home/CardVisuals'
 import { SeeMore } from '@/components/ui/SeeMore'
 import { Skeleton } from '@/components/ui/States'
 import { actionUrl, dialUrl } from '@/lib/blink'
 import { useFeatured } from '@/lib/api/featured'
 import { shortAddr } from '@/lib/solana'
 import { springDeal, springNav } from '@/lib/motion'
-import { age, apyText, int, pct } from '@/utils/format'
+import { age, apyText, pct } from '@/utils/format'
 import { cnm } from '@/utils/style'
 import { SRC } from '@/lib/xraySources'
 
@@ -33,25 +41,39 @@ const tones = {
 
 type Tone = keyof typeof tones
 
+const glows: Record<Tone, [string, string]> = {
+  sky: ['#f4faff', '#7fb8ee'],
+  mint: ['#f2fff9', '#6fd1a8'],
+  sand: ['#fff9e8', '#e8b95a'],
+  cobalt: ['#7893ff', '#0f2380'],
+  ink: ['#4a58a0', '#05060a'],
+}
+
 function Flat({
   tone,
   chip,
   title,
+  visual,
   children,
 }: {
   tone: Tone
   chip: string
   title: string
+  visual: ReactNode
   children: ReactNode
 }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const live = useInView(ref)
   return (
     <div
+      ref={ref}
+      data-live={live}
       className={cnm(
-        'flex h-[420px] w-[280px] flex-col justify-between gap-6 rounded-[24px] p-6 md:w-[312px]',
+        'relative flex h-[440px] w-[280px] flex-col gap-3 overflow-hidden rounded-[24px] p-6 md:w-[312px]',
         tones[tone],
       )}
     >
-      <div>
+      <div className="relative z-10">
         <span className="inline-flex h-7 items-center rounded-full bg-black/10 px-3 text-xs font-medium">
           {chip}
         </span>
@@ -59,9 +81,15 @@ function Flat({
           {title}
         </p>
       </div>
+      <div className="relative -mx-6 min-h-0 flex-1">
+        <Glow light={glows[tone][0]} dark={glows[tone][1]} />
+        <div className="relative mx-auto h-full w-[264px] max-w-full">
+          {visual}
+        </div>
+      </div>
       <div
         data-theme="light"
-        className="rounded-2xl bg-white p-4 text-[#15171a] shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
+        className="relative z-10 rounded-2xl bg-white p-3.5 text-[#15171a] shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
       >
         {children}
       </div>
@@ -73,29 +101,48 @@ const Meta = ({ children }: { children: ReactNode }) => (
   <p className="t-meta text-ink-3">{children}</p>
 )
 
-function Track({
-  label,
-  value,
-  max,
-  tone = 'bg-cobalt',
-}: {
-  label: string
-  value: number
-  max: number
-  tone?: string
-}) {
+const Pending = () => (
+  <Skeleton className="mx-auto h-28 w-[220px] rounded-2xl" />
+)
+
+function BlinkLink({ offer }: { offer: string }) {
+  const [done, setDone] = useState(false)
+  useEffect(() => {
+    if (!done) return
+    const t = setTimeout(() => setDone(false), 1600)
+    return () => clearTimeout(t)
+  }, [done])
   return (
-    <div>
-      <div className="flex justify-between text-sm">
-        <span className="text-ink-2">{label}</span>
-        <span className="num font-medium">{apyText(value)}</span>
-      </div>
-      <div className="mt-1 h-2 rounded-full bg-line">
-        <div
-          className={cnm('h-full rounded-full', tone)}
-          style={{ width: `${Math.min(100, (value / max) * 100)}%` }}
-        />
-      </div>
+    <div className="flex items-center justify-between gap-2">
+      <a
+        href={dialUrl(offer)}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={actionUrl(offer)}
+        className="mono min-w-0 truncate text-[12px] hover-hover:underline"
+      >
+        dial.to/?action=…/offer/{shortAddr(offer, 4)}
+      </a>
+      <button
+        type="button"
+        aria-label="Copy the dial.to link"
+        onClick={() => {
+          navigator.clipboard.writeText(dialUrl(offer)).then(
+            () => setDone(true),
+            () => setDone(false),
+          )
+        }}
+        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-black/5 hover-hover:bg-black/10"
+      >
+        {done ? (
+          <Check className="size-4 text-pass" aria-hidden />
+        ) : (
+          <Copy className="size-4" aria-hidden />
+        )}
+        <span role="status" className="sr-only">
+          {done ? 'Copied' : ''}
+        </span>
+      </button>
     </div>
   )
 }
@@ -110,7 +157,6 @@ function useCards() {
     : null
   const a = view.data?.attestation.data ?? null
 
-  const empty = <Skeleton className="h-28 rounded-xl" />
   const cards: Array<{ key: string; node: ReactNode }> = [
     {
       key: 'pd',
@@ -119,28 +165,23 @@ function useCards() {
           tone="sky"
           chip="Default risk"
           title="How likely it is to default."
+          visual={
+            row === null || row.impliedLtv === null ? (
+              <Pending />
+            ) : (
+              <PathsVisual seed={row.offer} ltv={row.impliedLtv} />
+            )
+          }
         >
           {row === null || pdv === null ? (
-            empty
+            <Skeleton className="h-16 rounded-xl" />
           ) : (
             <>
               <Meta>{sub}</Meta>
-              <p className="num text-4xl font-[550] tracking-[-0.04em]">
+              <p className="num text-[28px] font-[550] leading-tight tracking-[-0.04em]">
                 {pct(pdv, 2)}
               </p>
-              <div
-                className="mt-3 h-2 rounded-full bg-line"
-                role="img"
-                aria-label={`Default probability ${pct(pdv, 2)} on a 0 to 10 percent scale`}
-              >
-                <div
-                  className="h-full rounded-full bg-cobalt"
-                  style={{ width: `${Math.min(100, (pdv / 0.1) * 100)}%` }}
-                />
-              </div>
-              <Meta>
-                Scale 0 to 10%. Expected loss {lossText(row.expectedLoss)}.
-              </Meta>
+              <Meta>Expected loss {lossText(row.expectedLoss)}</Meta>
             </>
           )}
         </Flat>
@@ -153,32 +194,22 @@ function useCards() {
           tone="mint"
           chip="Loan to value"
           title="The highest LTV that holds."
+          visual={
+            row?.maxLtv == null || row.impliedLtv == null ? (
+              <Pending />
+            ) : (
+              <GaugeVisual max={row.maxLtv} at={row.impliedLtv} />
+            )
+          }
         >
           {row?.maxLtv == null || row.impliedLtv == null ? (
-            empty
+            <Skeleton className="h-12 rounded-xl" />
           ) : (
             <>
               <Meta>{sub}</Meta>
-              <p className="num text-4xl font-[550] tracking-[-0.04em]">
-                {pct(row.maxLtv, 0)}
+              <p className="text-[15px] font-medium">
+                Max {pct(row.maxLtv, 0)}, this offer {pct(row.impliedLtv, 0)}
               </p>
-              <div
-                className="relative mt-4 h-2 rounded-full bg-line"
-                role="img"
-                aria-label={`Max LTV ${pct(row.maxLtv, 0)}, offer at ${pct(row.impliedLtv, 0)}`}
-              >
-                <div
-                  className="h-full rounded-full bg-pass"
-                  style={{ width: `${Math.min(100, row.maxLtv * 100)}%` }}
-                />
-                <div
-                  className="absolute -top-1 size-4 -translate-x-1/2 rounded-full border-2 border-white bg-ink"
-                  style={{ left: `${Math.min(100, row.impliedLtv * 100)}%` }}
-                />
-              </div>
-              <Meta>
-                Bar: max LTV. Dot: this offer at {pct(row.impliedLtv, 0)}
-              </Meta>
             </>
           )}
         </Flat>
@@ -187,24 +218,28 @@ function useCards() {
     {
       key: 'be',
       node: (
-        <Flat tone="sand" chip="Yield" title="The rate that pays for it.">
+        <Flat
+          tone="sand"
+          chip="Yield"
+          title="The rate that pays for it."
+          visual={
+            row?.breakEvenApy == null ? (
+              <Pending />
+            ) : (
+              <YieldVisual offered={row.apy} breakEven={row.breakEvenApy} />
+            )
+          }
+        >
           {row?.breakEvenApy == null ? (
-            empty
+            <Skeleton className="h-12 rounded-xl" />
           ) : (
-            <div className="flex flex-col gap-3">
+            <>
               <Meta>{sub}</Meta>
-              <Track
-                label="Offered"
-                value={row.apy}
-                max={Math.max(row.apy, row.breakEvenApy)}
-              />
-              <Track
-                label="Break-even"
-                value={row.breakEvenApy}
-                max={Math.max(row.apy, row.breakEvenApy)}
-                tone="bg-watch"
-              />
-            </div>
+              <p className="text-[15px] font-medium">
+                Offered {apyText(row.apy)}, break-even{' '}
+                {apyText(row.breakEvenApy)}
+              </p>
+            </>
           )}
         </Flat>
       ),
@@ -216,23 +251,20 @@ function useCards() {
           tone="cobalt"
           chip="Live gate"
           title="Today's liquidity and holders."
+          visual={
+            !gates || gates.pending ? (
+              <Pending />
+            ) : (
+              <GateVisual counts={gates.counts} />
+            )
+          }
         >
           {!gates ? (
-            empty
+            <Skeleton className="h-10 rounded-xl" />
           ) : gates.pending ? (
             <Meta>Live gate checks are still running for this book.</Meta>
           ) : (
-            <ul className="flex flex-col gap-2.5">
-              {(['clean', 'caution', 'block'] as const).map((g) => (
-                <li key={g} className="flex items-center justify-between">
-                  <GatePill gate={g} />
-                  <span className="num font-medium">
-                    {int(gates.counts[g])}
-                  </span>
-                </li>
-              ))}
-              <Meta>Offers per gate, {gates.scope}</Meta>
-            </ul>
+            <Meta>Offers per gate, {gates.scope}</Meta>
           )}
         </Flat>
       ),
@@ -240,22 +272,35 @@ function useCards() {
     {
       key: 'att',
       node: (
-        <Flat tone="ink" chip="Attested" title="Signed on Solana.">
+        <Flat
+          tone="ink"
+          chip="Attested"
+          title="Signed on Solana."
+          visual={
+            !a ? (
+              <Pending />
+            ) : (
+              <SealVisual
+                address={a.address}
+                credential={a.trusted.credential}
+                schema={a.trusted.schema}
+                valid={a.valid}
+              />
+            )
+          }
+        >
           {!view.data ? (
-            empty
+            <Skeleton className="h-12 rounded-xl" />
           ) : a ? (
-            <div className="flex flex-col gap-1.5">
-              <p className="font-medium">
+            <>
+              <p className="text-[15px] font-medium">
                 {a.valid ? 'Valid rating' : 'Failed checks'}
               </p>
               <Meta>
-                {view.data.collateral.symbol}, {a.cluster}
+                {view.data.collateral.symbol}, {a.cluster}. Rated{' '}
+                {age(a.ageSec)} ago
               </Meta>
-              <Meta>Rated {age(a.ageSec)} ago</Meta>
-              <p className="mono text-[13px] text-ink-2">
-                {shortAddr(a.address, 6)}
-              </p>
-            </div>
+            </>
           ) : (
             <Meta>{view.data.attestation.reason ?? 'No rating yet.'}</Meta>
           )}
@@ -265,23 +310,32 @@ function useCards() {
     {
       key: 'blink',
       node: (
-        <Flat tone="sky" chip="Blink" title="Share any rating.">
-          <Meta>Read-only Solana Action</Meta>
+        <Flat
+          tone="sky"
+          chip="Blink"
+          title="Share any rating."
+          visual={
+            row && pdv !== null && row.maxLtv !== null ? (
+              <BlinkVisual
+                symbol={sym}
+                line={`Default ${pct(pdv, 2)}, max LTV ${pct(row.maxLtv, 0)}`}
+              />
+            ) : (
+              <Pending />
+            )
+          }
+        >
           {row ? (
-            <a
-              href={dialUrl(row.offer)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mono mt-1 block break-all text-[12px] leading-snug hover-hover:underline"
-            >
-              {actionUrl(row.offer)}
-            </a>
+            <>
+              <Meta>Read-only Solana Action</Meta>
+              <BlinkLink offer={row.offer} />
+            </>
           ) : book.error ? (
             <Meta>No featured offer to link. The book did not load.</Meta>
           ) : book.data ? (
             <Meta>No featured offer in this snapshot.</Meta>
           ) : (
-            empty
+            <Skeleton className="h-12 rounded-xl" />
           )}
         </Flat>
       ),

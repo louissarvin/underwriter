@@ -94,7 +94,7 @@ export function Footer() {
                   key={l.label}
                   to={l.to}
                   hash={'hash' in l ? l.hash : undefined}
-                  className="t-meta text-ink-2 transition-colors duration-[400ms] hover-hover:text-ink"
+                  className="t-meta text-ink-2 transition-colors duration-150 hover-hover:text-cobalt motion-reduce:transition-none"
                 >
                   {l.label}
                 </Link>

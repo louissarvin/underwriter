@@ -42,7 +42,9 @@ function Section({
   title,
   children,
   api,
+  id,
 }: {
+  id?: string
   title: string
   children: ReactNode
   api?: Array<ApiSource>
@@ -50,7 +52,11 @@ function Section({
   const x = useXrayCard(title, api)
   return (
     <section
-      className={cnm('relative rounded-3xl bg-surface p-6 md:p-8', x.className)}
+      id={id}
+      className={cnm(
+        'relative scroll-mt-28 rounded-3xl bg-surface p-6 md:p-8',
+        x.className,
+      )}
     >
       {x.badge}
       <h2 className="t-h3">{title}</h2>
@@ -568,7 +574,7 @@ function MethodPage() {
             </p>
           </Section>
 
-          <Section title="Data sources">
+          <Section title="Data sources" id="data-sources">
             <p>
               Prices, volatility, pool liquidity and token metadata come from
               the Coingecko API and GeckoTerminal. Exit quotes come from

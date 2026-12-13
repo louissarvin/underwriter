@@ -104,7 +104,10 @@ function ReturnsChip() {
 export function Hero() {
   const { book, row, view, empty } = useFeatured()
   return (
-    <Panel air="sky" className="px-5 pt-32 text-center md:pt-[168px]">
+    <Panel
+      air="sky"
+      className="px-5 pb-12 pt-32 text-center md:pb-16 md:pt-[168px]"
+    >
       <div className="mx-auto flex max-w-[1080px] flex-col items-center">
         <FadeUp>
           <span className="inline-flex h-9 items-center gap-2 rounded-full bg-surface/70 pl-3 pr-4 text-sm font-medium text-ink-2 shadow-[0_0_0_1px_var(--color-line)] backdrop-blur">
@@ -141,21 +144,21 @@ export function Hero() {
       </div>
 
       <SlowHint pending={book.isPending} />
-      <div className="relative mx-auto mt-14 flex h-[470px] w-full max-w-[1120px] items-start justify-center md:mt-16 md:h-[520px]">
+      <div className="relative mx-auto mt-14 flex w-full max-w-[1120px] items-start justify-center md:mt-16">
         <Rise
           delay={0.55}
-          className="absolute left-[2%] top-16 hidden w-[330px] -rotate-[4deg] scale-[0.94] lg:block"
+          className="absolute left-[2%] top-14 hidden w-[320px] -rotate-[1.5deg] xl:block"
         >
           <VerdictList
             book={book.data}
             error={book.error}
             onRetry={() => void book.refetch()}
-            className="h-[380px]"
+            className="h-[460px]"
           />
         </Rise>
         <Rise
           delay={0.65}
-          className="absolute right-[2%] top-16 hidden w-[330px] rotate-[4deg] scale-[0.94] lg:block"
+          className="absolute right-[2%] top-14 hidden w-[320px] rotate-[1.5deg] xl:block"
         >
           {book.error || empty ? (
             <Missing
@@ -169,14 +172,14 @@ export function Hero() {
                   />
                 ) : null
               }
-              className="h-[320px]"
+              className="h-[460px]"
             />
           ) : (
             <AttestMini
               view={view.data}
               error={view.error}
               onRetry={() => void view.refetch()}
-              className="h-[320px]"
+              className="h-[460px]"
             />
           )}
         </Rise>
@@ -200,7 +203,7 @@ export function Hero() {
               row={row}
               view={view.data}
               viewFailed={view.error !== null}
-              className="h-[560px]"
+              compact
             />
           )}
         </Rise>

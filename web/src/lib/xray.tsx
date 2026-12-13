@@ -186,7 +186,7 @@ export function XrayBadge({
       aria-label={`API calls behind ${title}: ${sources.length}`}
       onClick={() => openSources(active ? null : { title, sources })}
       className={cnm(
-        'absolute right-3 top-3 z-20 rounded-xl bg-pass px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-white shadow-sm transition-transform duration-[400ms] ease-out-quint active:scale-[0.97] hover-hover:scale-[0.97]',
+        'absolute right-3 top-1 z-20 rounded-xl bg-pass px-2 py-px text-[10px] font-semibold tracking-wide text-white shadow-sm transition-transform duration-[400ms] ease-out-quint active:scale-[0.97] hover-hover:scale-[0.97]',
         className,
       )}
     >

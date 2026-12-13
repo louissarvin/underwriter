@@ -245,3 +245,54 @@
     opacity: 0.5;
   }
 }
+
+/* Carousel card glow and float. Transform only, so it stays on the compositor. */
+.glow-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(28px);
+  will-change: transform;
+  animation: glow-a 16s ease-in-out infinite alternate;
+}
+.glow-blob[data-b='2'] {
+  animation-name: glow-b;
+  animation-duration: 21s;
+}
+.bob {
+  animation: bob 5.5s ease-in-out infinite;
+}
+[data-live='false'] .glow-blob,
+[data-live='false'] .bob {
+  animation-play-state: paused;
+}
+@keyframes glow-a {
+  from {
+    transform: translate3d(-10%, -8%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(12%, 10%, 0) scale(1.18);
+  }
+}
+@keyframes glow-b {
+  from {
+    transform: translate3d(10%, 8%, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(-12%, -10%, 0) scale(0.92);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-blob,
+  .bob {
+    animation: none;
+  }
+}
