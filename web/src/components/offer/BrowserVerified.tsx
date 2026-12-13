@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { ExtLink } from '@/components/ui/ExtLink'
 import { Tag } from '@/components/ui/Pills'
 import { Skeleton } from '@/components/ui/States'
-import { browserRatingQuery } from '@/lib/api/queries'
+import { StaleBuildError, browserRatingQuery } from '@/lib/api/queries'
 import { explorerAddress } from '@/lib/solana'
 import { dateTime, pct } from '@/utils/format'
 
@@ -41,11 +41,22 @@ export function BrowserVerified({ mint }: { mint: string | null }) {
       ) : q.error ? (
         <div role="alert" className="flex flex-col items-start gap-3">
           <p className="text-ink-2">
-            Could not reach devnet from your browser, so there is nothing to
-            verify yet. This does not say anything about the rating itself.
+            {q.error instanceof StaleBuildError
+              ? `${q.error.message} Reload to check it here.`
+              : 'Could not reach devnet from your browser, so there is nothing to verify yet. This does not say anything about the rating itself.'}
           </p>
-          <Button variant="ghost" size="sm" onClick={() => void q.refetch()}>
-            Try again
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() =>
+              q.error instanceof StaleBuildError
+                ? window.location.reload()
+                : void q.refetch()
+            }
+          >
+            {q.error instanceof StaleBuildError
+              ? 'Reload the page'
+              : 'Try again'}
           </Button>
         </div>
       ) : d?.status === 'missing' ? (

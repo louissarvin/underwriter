@@ -22,6 +22,14 @@ export type BookRow = BookData['rows'][number]
 export type OfferView = Data<'/offer/{offerId}'>
 export type Rating = Data<'/attestations/rating/{mint}'>
 
+export class StaleBuildError extends Error {
+  constructor() {
+    super(
+      'Could not load the rating checker. The site may have updated since this page opened.',
+    )
+  }
+}
+
 export const RATING_SCHEMA = 'uw-collateral-rating-v2'
 
 const STALE = 60_000
@@ -222,8 +230,11 @@ export const browserRatingQuery = (mint: string | null) =>
   queryOptions({
     queryKey: ['sas', 'browser', mint],
     queryFn: async () => {
-      const { readRatingFromChain } = await import('@/lib/sas')
-      return readRatingFromChain(mint ?? '')
+      // A tab opened before a redeploy cannot find the old chunk
+      const sas = await import('@/lib/sas').catch(() => {
+        throw new StaleBuildError()
+      })
+      return sas.readRatingFromChain(mint ?? '')
     },
     enabled: mint !== null && isPubkey(mint),
     staleTime: STALE,
