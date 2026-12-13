@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.local
+node_modules
+.output
+.nitro
+.tanstack
+.vinxi
+dist
+.claude
+.vscode
+design-src
+Dockerfile
+.dockerignore
