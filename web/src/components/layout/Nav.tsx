@@ -1,6 +1,6 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
-import { ChevronDown, Search } from 'lucide-react'
+import { ArrowRight, ChevronDown, Search } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { LinkProps } from '@tanstack/react-router'
 import { Mark } from '@/components/brand/Mark'
@@ -257,9 +257,13 @@ export function Nav() {
                             <Link
                               to={it.to}
                               hash={it.hash}
-                              className="block rounded-2xl px-4 py-2.5 text-[15px] text-ink-2 transition-colors duration-[400ms] hover-hover:bg-cobalt-soft hover-hover:text-ink"
+                              className="group flex items-center justify-between gap-6 rounded-2xl px-4 py-2.5 text-[15px] text-ink-2 outline-none transition-colors duration-150 ease-out hover-hover:bg-cobalt-soft hover-hover:text-cobalt focus-visible:bg-cobalt-soft focus-visible:text-cobalt"
                             >
                               {it.label}
+                              <ArrowRight
+                                aria-hidden
+                                className="size-4 -translate-x-1 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                              />
                             </Link>
                           </motion.div>
                         ))}
@@ -332,7 +336,7 @@ export function Nav() {
                       <Link
                         to={it.to}
                         hash={'hash' in it ? it.hash : undefined}
-                        className="flex h-12 items-center rounded-2xl px-4 text-base text-ink-2 active:bg-cobalt-soft"
+                        className="flex h-12 items-center rounded-2xl px-4 text-base text-ink-2 transition-colors duration-150 hover-hover:bg-cobalt-soft hover-hover:text-cobalt active:bg-cobalt-soft motion-reduce:transition-none"
                       >
                         {it.label}
                       </Link>
@@ -350,7 +354,7 @@ export function Nav() {
                   setSheet(false)
                   setSearch(true)
                 }}
-                className="flex h-12 w-full items-center gap-2 rounded-2xl px-4 text-base text-ink-2 active:bg-cobalt-soft"
+                className="flex h-12 w-full items-center gap-2 rounded-2xl px-4 text-base text-ink-2 transition-colors duration-150 hover-hover:bg-cobalt-soft hover-hover:text-cobalt active:bg-cobalt-soft motion-reduce:transition-none"
               >
                 <Search className="size-4" aria-hidden /> Search
               </button>

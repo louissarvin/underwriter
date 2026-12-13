@@ -3,7 +3,14 @@
 @import '@fontsource-variable/geist-mono';
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
-@custom-variant hover-hover (@media (hover: hover) { &:hover });
+/* Block form: the one-line shorthand cannot nest a selector in a media query and emitted nothing */
+@custom-variant hover-hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
 
 :root {
   --paper: #f7f6f2;
@@ -121,6 +128,12 @@
 
   button {
     cursor: pointer;
+  }
+
+  /* Rings are for the keyboard; a mouse click leaves none behind */
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible) {
+    outline: none;
   }
 }
 
