@@ -119,7 +119,7 @@ The root layout ([__root.tsx](src/routes/__root.tsx)) adds the nav, footer, the 
 | Freshness and replay chip | `replay` when the API reports `fixtureMode`, `stale` when a live API's last Offerbook sync is older than 30 min, never replay for a live API | [`freshness.ts:14`](src/lib/api/freshness.ts#L14), [`ReplayChip.tsx:5`](src/components/layout/ReplayChip.tsx#L5) |
 | Retry on `MODEL_WARMING` | Queries retry up to 4 times on that code, waiting the API's `Retry-After` (2 to 60 s); a site-wide notice counts down to the next retry | [`retry.ts:10`](src/lib/api/retry.ts#L10), [`root-provider.tsx:15`](src/integrations/tanstack-query/root-provider.tsx#L15), [`WarmingNotice.tsx:6`](src/components/layout/WarmingNotice.tsx#L6) |
 | Headline PD | One default probability everywhere: calibrated when the API has it, else the raw model value; expected loss under 0.01% says so | [`pd.ts:4`](src/lib/pd.ts#L4) |
-| Blinks | Builds the action and dial.to links for Share as Blink | [`blink.ts:5`](src/lib/blink.ts#L5), [`ShareBlink.tsx:7`](src/components/offer/ShareBlink.tsx#L7) |
+| Blinks | Action client and our own Blink preview at `/blink/$offerId` (dial.to, the public viewer, is paused) | [`blink.ts`](src/lib/blink.ts), [`blink.$offerId.tsx`](src/routes/blink.$offerId.tsx), [`ShareBlink.tsx`](src/components/offer/ShareBlink.tsx) |
 
 ## Design system
 

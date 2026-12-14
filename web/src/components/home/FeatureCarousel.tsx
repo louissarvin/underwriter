@@ -23,7 +23,7 @@ import {
 } from '@/components/home/CardVisuals'
 import { SeeMore } from '@/components/ui/SeeMore'
 import { Skeleton } from '@/components/ui/States'
-import { actionUrl, dialUrl } from '@/lib/blink'
+import { actionUrl, blinkPreviewUrl } from '@/lib/blink'
 import { useFeatured } from '@/lib/api/featured'
 import { shortAddr } from '@/lib/solana'
 import { springDeal, springNav } from '@/lib/motion'
@@ -115,19 +115,17 @@ function BlinkLink({ offer }: { offer: string }) {
   return (
     <div className="flex items-center justify-between gap-2">
       <a
-        href={dialUrl(offer)}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={blinkPreviewUrl(offer)}
         title={actionUrl(offer)}
         className="mono min-w-0 truncate text-[12px] hover-hover:underline"
       >
-        dial.to/?action=…/offer/{shortAddr(offer, 4)}
+        /blink/{shortAddr(offer, 4)}
       </a>
       <button
         type="button"
-        aria-label="Copy the dial.to link"
+        aria-label="Copy the Blink preview link"
         onClick={() => {
-          navigator.clipboard.writeText(dialUrl(offer)).then(
+          navigator.clipboard.writeText(blinkPreviewUrl(offer)).then(
             () => setDone(true),
             () => setDone(false),
           )

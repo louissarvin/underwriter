@@ -1,11 +1,12 @@
-import { Check, ExternalLink, Link2 } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { Check, Eye, Link2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { blinkLink, dialUrl } from '@/lib/blink'
+import { blinkLink } from '@/lib/blink'
 
 const pill =
   'inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[color-mix(in_srgb,var(--ink)_6%,transparent)] text-[15px] font-medium text-ink transition-[transform,background-color] duration-[400ms] ease-out-quint active:scale-[0.985] hover-hover:scale-[0.985] hover-hover:bg-[color-mix(in_srgb,var(--ink)_10%,transparent)]'
 
-/** Copy the offer link, or open its read-only Solana Action on dial.to. Fixed widths keep the row still when the label changes. */
+/** Copy the offer link, or preview its read-only Solana Action as a Blink. Fixed widths keep the row still when the label changes. */
 export function ShareBlink({ offerId }: { offerId: string }) {
   const [done, setDone] = useState(false)
   useEffect(() => {
@@ -35,16 +36,15 @@ export function ShareBlink({ offerId }: { offerId: string }) {
           {done ? 'Blink link copied' : ''}
         </span>
       </button>
-      <a
-        href={dialUrl(offerId)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Open on dial.to"
-        title="Open on dial.to"
+      <Link
+        to="/blink/$offerId"
+        params={{ offerId }}
+        aria-label="Preview the Blink"
+        title="Preview the Blink"
         className={`${pill} size-12 shrink-0`}
       >
-        <ExternalLink className="size-[18px]" aria-hidden />
-      </a>
+        <Eye className="size-[18px]" aria-hidden />
+      </Link>
     </>
   )
 }
