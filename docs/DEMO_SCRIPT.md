@@ -25,7 +25,7 @@ Specs behind these: [`backend/docs/ONCHAIN_RATINGS.md`](../backend/docs/ONCHAIN_
 | Visitor | A browser, no wallet | `/`, `/book`, `/offer/<id>`, `/collateral/<mint>`, `/cases`, `/method`, `/attestations`, the **Show the API** switch |
 | Lender | Phantom, Solflare or Backpack (Wallet Standard with `solana:signIn`) | **Connect** (one signed message, never a transaction), **My loans** at `/wallet`, `/alerts` Telegram link. Alerts need `TELEGRAM_BOT_TOKEN` on the server |
 | Verifier | A terminal and this repo, no keys | `cd backend && bun run verify:prereg`, a devnet `getAccountInfo` on a rating PDA, the `/backtest/cases` hash check |
-| Blink user | Any Blink client | **Share as Blink**, **Open on dial.to**, `/actions.json` |
+| Blink user | Any Blink client | **Share as Blink**, **Preview the Blink** (`/blink/<offer id>`), `/actions.json` |
 
 Values below were read from the local replay preview (http://localhost:3201 against the API on :3700, `FIXTURES=1`) on 2026-12-14. In replay they are fixed. Values marked *(moves)* change in live mode, so read them from your screen.
 
@@ -205,7 +205,7 @@ Open these as tabs, left to right, before recording.
 
 ## Recorded screen clips
 
-Recorded on 2026-12-14 from the hosted app (https://underwriter-web.vercel.app, replay of the Dec 8 snapshot), 1440x810 at 30 fps, no browser chrome, loading frames trimmed. They are local files in `demo-recordings/trimmed/` (gitignored), ready to cut under your voice over. `underwriter-broll-all.mp4` is all eight in order (4:12).
+Recorded on 2026-12-14 from the hosted app (https://underwriter-web.vercel.app, replay of the Dec 8 snapshot), 1440x810 at 30 fps, no browser chrome, loading frames trimmed. They are local files in `demo-recordings/trimmed/` (gitignored), ready to cut under your voice over. `underwriter-broll-all.mp4` is every clip in order; `underwriter-broll-script-order.mp4` follows the script below, so cut each segment down to its time.
 
 | Clip | Length | What it shows | Use in segment |
 |---|---|---|---|
@@ -217,8 +217,17 @@ Recorded on 2026-12-14 from the hosted app (https://underwriter-web.vercel.app, 
 | `06_case_files.mp4` | 0:32 | Case files: underpriced against generous returns, the largest losses, one defaulted loan opened | 2:10 Case files |
 | `07_wallet_check.mp4` | 0:26 | Check a wallet: a real lender address typed in, active loans with health, default probability and live gate, then loan history | 2:40 (when Telegram is not set) |
 | `08_returns.mp4` | 0:18 | Lender returns: realized APY against break-even, by verdict, by term and by cohort | 0:15 Home (track record) or 2:25 Method |
+| `09_book_beats.mp4` | 0:18 | The book's sort "Expected profit, high to low", two live gate chips hovered, the over-limit line | 0:27 Book |
+| `10_price_sources.mp4` | 0:21 | Price check (Jupiter and the top verified pool, largest gap), then **Sources** opened: every input with its fetch time and sha256 | 0:45 Offer |
+| `11_collateral_pools.mp4` | 0:16 | Market: verified pool liquidity, Top pools, "Reported $5B, 3 pools excluded" | 1:35 Collateral |
+| `12_share_blink.mp4` | 0:10 | **Share as Blink** clicked, "Link copied" (the offer link, which `actions.json` turns into a Blink), then the **Preview the Blink** button | 1:50 Offer |
+| `13_method_hypotheses.mp4` | 0:16 | Pre-registration, then H1 to H5 with H4 **Holds** and the rest Not supported | 2:25 Method |
+| `14_alerts.mp4` | 0:13 | Alerts: "Connect a wallet to set up alerts", one message and no transaction, pointing at Connect | 2:40 Alerts |
+| `15_wallet_signin.mp4` | 0:28 | Connect, Phantom, the Sign In request (Cancel or Confirm), signed in with the menu (My loans, Alerts, Disconnect), then My loans and a lender's active loans and history. Recorded by hand in Chrome with Phantom on mainnet | 2:40 Alerts |
+| `16_verify_prereg.mp4` | 0:13 | `bun run verify:prereg` against Solana devnet: 22 PASS, 0 FAIL, "PASS: every check passed". Replayed from a real run on 2026-12-15 with its real timing | 2:25 Method ("anyone can check that with one command") |
+| `17_blink_preview.mp4` | 0:29 | Offer page, **Preview the Blink**, then the Blink card rendered from the Action: icon, host, title, description, the three buttons and the Action URL | 1:50 Offer |
 
-Not recorded by script: wallet sign-in. Phantom asks you to approve it, so record it yourself in your own Chrome (Connect, Phantom, approve the message, My loans). dial.to returned 403/503 for every page on 2026-12-14, so the Blink beat shows **Share as Blink** on the offer page rather than dial.to.
+Every beat below now has footage. Only the two FACE shots (0:00 and 2:52) are yours to film. To re-take the wallet clip: macOS **Cmd+Shift+5**, Record Selected Portion over the Chrome page, then Connect, Phantom, sign, My loans, Alerts. Phantom must be on mainnet: with Testnet Mode on it refuses the mainnet sign-in and the app shows "Phantom could not sign the message". dial.to is paused by its owner, so the Blink beat uses clips 12 and 17.
 
 ## The script
 
@@ -251,17 +260,17 @@ Values in [brackets] are read from the screen on the day.
 2. Do: scroll to **Loans like this one**.
    You'll see: "Of [195] past loans like this ... [7] defaulted: [3.6%]".
 3. Do: scroll to **Price check**, then open **Sources**.
-   You'll see: Jupiter, top verified pool and Coingecko side by side, "Within 5%".
+   You'll see: Jupiter and the top verified pool side by side, "Within 5%", largest gap [0.45%]. In replay the Coingecko aggregated price reads "Not in the recorded data"; live, it is the third source.
 
-"Here's one offer. It pays [42] percent, and it needs [8.2] to break even. The chance of default is [2.7] percent, but most defaults are people who forget to repay, so the expected loss is just [0.08]. Of [195] past loans like this one, [7] defaulted. And three price sources agree within half a percent."
+"Here's one offer. It pays [42] percent, and it needs [8.2] to break even. The chance of default is [2.7] percent, but most defaults are people who forget to repay, so the expected loss is just [0.08]. Of [195] past loans like this one, [7] defaulted. And Jupiter and the top verified pool agree within half a percent."
 
 ### 1:20 to 1:35. SCREEN. Tab 3 Offer
 
 1. Do: turn on **Show the API**.
-2. Do: click the "API ×[15]" badge on the top card.
-   You'll see: "[15] calls feed this card", with Coingecko and GeckoTerminal endpoints listed, and the counter "[N] Coingecko calls today".
+2. Do: click the "API ×[16]" badge on the top card.
+   You'll see: "[16] calls feed this card", with GeckoTerminal and Jupiter endpoints listed, and the counter "[N] recorded Coingecko answers" (live: "Coingecko calls today").
 
-"Every card shows the calls behind it. This one is fifteen: Coingecko onchain prices, pools, holders and token info, plus Jupiter quotes."
+"Every card shows the calls behind it. This one is sixteen: Coingecko onchain prices, pools, holders and token info, plus Jupiter quotes."
 
 ### 1:35 to 1:50. SCREEN. Tab 4 Collateral
 
@@ -273,7 +282,7 @@ Values in [brackets] are read from the screen on the day.
 ### 1:50 to 2:10. SCREEN + BUBBLE. Tab 3 Offer
 
 1. Do: turn **Show the API** off, scroll to **On-chain rating**.
-   You'll see: "Verified by your browser on Solana devnet", "All checks pass", seven green checks.
+   You'll see: "Verified by your browser on Solana devnet", "All checks pass", nine green checks.
 2. Do: scroll up, click **Share as Blink**.
    You'll see: "Link copied".
 
@@ -348,7 +357,7 @@ If the bot token is not configured: stop at **My loans** and drop the last half 
 | Connect says "Your wallet does not support Sign In With Solana" | Use Phantom, Solflare or Backpack |
 | Sign-in fails on a preview port | `SIWS_DOMAIN` and `CORS_ORIGIN` must match the web origin |
 | Alerts card says "Unavailable" | `TELEGRAM_BOT_TOKEN` is not set on the server. Skip the alerts beat |
-| **Open on dial.to** does not load the Blink | It needs a publicly reachable API; a localhost action URL will not work from dial.to. Use the hosted URLs |
+| No public Blink viewer | dial.to shows "This Deployment is paused by the owner" and blinks.xyz is a parked domain (checked 2026-12-15) | Use **Preview the Blink** on the offer page: it renders the card from the same Action GET and POST |
 
 # Part 3. The Superteam Earn submission
 
