@@ -10,3 +10,4 @@ prisma/generated
 # Server signer keypairs, staged and retired (scripts/attester-signer-*.ts)
 .attester-signer*.json
 .attester-signer*.json.pending
+.vercel
