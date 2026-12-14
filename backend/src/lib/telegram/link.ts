@@ -61,7 +61,7 @@ export const deepLink = (botUsername: string, token: string): string => `https:/
 
 export type UpdateOutcome = 'ignored' | 'linked' | 'invalid_token' | 'not_private' | 'help' | 'stopped';
 
-const HELP = 'Open the Telegram link on Underwriter (Watch page, after signing in with your wallet) to connect alerts to this chat.';
+const HELP = 'Open the Telegram link on Underwriter (Alerts page, after signing in with your wallet) to connect alerts to this chat.';
 
 /** Handles one update from getUpdates; replies in the chat. Never throws for a bad token. */
 export const handleUpdate = async (u: TgUpdate, deps: { store: LinkStore; client: TelegramClient; now?: () => Date }): Promise<UpdateOutcome> => {
@@ -94,7 +94,7 @@ export const handleUpdate = async (u: TgUpdate, deps: { store: LinkStore; client
   await deps.store.saveLink({ userId: hit.userId, wallet: hit.wallet, chatId, now });
   await deps.client.sendMessage(
     chatId,
-    `Linked wallet ${shortWallet(hit.wallet)} to this chat. You will get Underwriter likely-default alerts for its loans; new-offer alerts can be turned on from the Watch page. Send /stop to unlink.`
+    `Linked wallet ${shortWallet(hit.wallet)} to this chat. You will get Underwriter likely-default alerts for its loans; new-offer alerts can be turned on from the Alerts page. Send /stop to unlink.`
   );
   return 'linked';
 };
