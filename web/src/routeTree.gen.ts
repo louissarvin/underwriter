@@ -9,47 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WalletRouteImport } from './routes/wallet'
-import { Route as ReturnsRouteImport } from './routes/returns'
-import { Route as MethodRouteImport } from './routes/method'
-import { Route as BookRouteImport } from './routes/book'
-import { Route as AttestationsRouteImport } from './routes/attestations'
-import { Route as AlertsRouteImport } from './routes/alerts'
-import { Route as ActionsDotjsonRouteImport } from './routes/actions[.]json'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ActionsDotjsonRouteImport } from './routes/actions[.]json'
+import { Route as AlertsRouteImport } from './routes/alerts'
+import { Route as AttestationsRouteImport } from './routes/attestations'
+import { Route as BookRouteImport } from './routes/book'
+import { Route as MethodRouteImport } from './routes/method'
+import { Route as ReturnsRouteImport } from './routes/returns'
+import { Route as WalletRouteImport } from './routes/wallet'
 import { Route as CasesIndexRouteImport } from './routes/cases.index'
-import { Route as OfferOfferIdRouteImport } from './routes/offer.$offerId'
-import { Route as CollateralMintRouteImport } from './routes/collateral.$mint'
 import { Route as CasesPubkeyRouteImport } from './routes/cases.$pubkey'
+import { Route as CollateralMintRouteImport } from './routes/collateral.$mint'
+import { Route as OfferOfferIdRouteImport } from './routes/offer.$offerId'
 
-const WalletRoute = WalletRouteImport.update({
-  id: '/wallet',
-  path: '/wallet',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReturnsRoute = ReturnsRouteImport.update({
-  id: '/returns',
-  path: '/returns',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MethodRoute = MethodRouteImport.update({
-  id: '/method',
-  path: '/method',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookRoute = BookRouteImport.update({
-  id: '/book',
-  path: '/book',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AttestationsRoute = AttestationsRouteImport.update({
-  id: '/attestations',
-  path: '/attestations',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AlertsRoute = AlertsRouteImport.update({
-  id: '/alerts',
-  path: '/alerts',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ActionsDotjsonRoute = ActionsDotjsonRouteImport.update({
@@ -57,9 +32,34 @@ const ActionsDotjsonRoute = ActionsDotjsonRouteImport.update({
   path: '/actions.json',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AttestationsRoute = AttestationsRouteImport.update({
+  id: '/attestations',
+  path: '/attestations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookRoute = BookRouteImport.update({
+  id: '/book',
+  path: '/book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodRoute = MethodRouteImport.update({
+  id: '/method',
+  path: '/method',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnsRoute = ReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WalletRoute = WalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CasesIndexRoute = CasesIndexRouteImport.update({
@@ -67,9 +67,9 @@ const CasesIndexRoute = CasesIndexRouteImport.update({
   path: '/cases/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OfferOfferIdRoute = OfferOfferIdRouteImport.update({
-  id: '/offer/$offerId',
-  path: '/offer/$offerId',
+const CasesPubkeyRoute = CasesPubkeyRouteImport.update({
+  id: '/cases/$pubkey',
+  path: '/cases/$pubkey',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollateralMintRoute = CollateralMintRouteImport.update({
@@ -77,9 +77,9 @@ const CollateralMintRoute = CollateralMintRouteImport.update({
   path: '/collateral/$mint',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CasesPubkeyRoute = CasesPubkeyRouteImport.update({
-  id: '/cases/$pubkey',
-  path: '/cases/$pubkey',
+const OfferOfferIdRoute = OfferOfferIdRouteImport.update({
+  id: '/offer/$offerId',
+  path: '/offer/$offerId',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -95,7 +95,7 @@ export interface FileRoutesByFullPath {
   '/cases/$pubkey': typeof CasesPubkeyRoute
   '/collateral/$mint': typeof CollateralMintRoute
   '/offer/$offerId': typeof OfferOfferIdRoute
-  '/cases': typeof CasesIndexRoute
+  '/cases/': typeof CasesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -140,7 +140,7 @@ export interface FileRouteTypes {
     | '/cases/$pubkey'
     | '/collateral/$mint'
     | '/offer/$offerId'
-    | '/cases'
+    | '/cases/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -188,46 +188,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/wallet': {
-      id: '/wallet'
-      path: '/wallet'
-      fullPath: '/wallet'
-      preLoaderRoute: typeof WalletRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/returns': {
-      id: '/returns'
-      path: '/returns'
-      fullPath: '/returns'
-      preLoaderRoute: typeof ReturnsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/method': {
-      id: '/method'
-      path: '/method'
-      fullPath: '/method'
-      preLoaderRoute: typeof MethodRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/book': {
-      id: '/book'
-      path: '/book'
-      fullPath: '/book'
-      preLoaderRoute: typeof BookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/attestations': {
-      id: '/attestations'
-      path: '/attestations'
-      fullPath: '/attestations'
-      preLoaderRoute: typeof AttestationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/alerts': {
-      id: '/alerts'
-      path: '/alerts'
-      fullPath: '/alerts'
-      preLoaderRoute: typeof AlertsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/actions.json': {
@@ -237,25 +202,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActionsDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/attestations': {
+      id: '/attestations'
+      path: '/attestations'
+      fullPath: '/attestations'
+      preLoaderRoute: typeof AttestationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book': {
+      id: '/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof BookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/method': {
+      id: '/method'
+      path: '/method'
+      fullPath: '/method'
+      preLoaderRoute: typeof MethodRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/returns': {
+      id: '/returns'
+      path: '/returns'
+      fullPath: '/returns'
+      preLoaderRoute: typeof ReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wallet': {
+      id: '/wallet'
+      path: '/wallet'
+      fullPath: '/wallet'
+      preLoaderRoute: typeof WalletRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cases/': {
       id: '/cases/'
       path: '/cases'
-      fullPath: '/cases'
+      fullPath: '/cases/'
       preLoaderRoute: typeof CasesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/offer/$offerId': {
-      id: '/offer/$offerId'
-      path: '/offer/$offerId'
-      fullPath: '/offer/$offerId'
-      preLoaderRoute: typeof OfferOfferIdRouteImport
+    '/cases/$pubkey': {
+      id: '/cases/$pubkey'
+      path: '/cases/$pubkey'
+      fullPath: '/cases/$pubkey'
+      preLoaderRoute: typeof CasesPubkeyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collateral/$mint': {
@@ -265,11 +265,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollateralMintRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cases/$pubkey': {
-      id: '/cases/$pubkey'
-      path: '/cases/$pubkey'
-      fullPath: '/cases/$pubkey'
-      preLoaderRoute: typeof CasesPubkeyRouteImport
+    '/offer/$offerId': {
+      id: '/offer/$offerId'
+      path: '/offer/$offerId'
+      fullPath: '/offer/$offerId'
+      preLoaderRoute: typeof OfferOfferIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

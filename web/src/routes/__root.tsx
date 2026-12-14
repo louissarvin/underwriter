@@ -34,7 +34,10 @@ const themeScript = `try{var t=JSON.parse(localStorage.getItem('uw.theme'));if(t
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
   errorComponent: ({ error, reset }) => (
-    <ErrorPage error={error} reset={reset} />
+    <ErrorPage
+      error={error instanceof Error ? error : new Error(String(error))}
+      reset={reset}
+    />
   ),
   notFoundComponent: NotFound,
   head: () => ({

@@ -30,6 +30,9 @@ export default defineConfig(({ command, mode }) => {
   return {
     plugins: [
       devtools(),
+      viteTsConfigPaths({ projects: ['./tsconfig.json'] }),
+      tailwindcss(),
+      tanstackStart(),
       nitro({
         routeRules: build
           ? {
@@ -44,9 +47,6 @@ export default defineConfig(({ command, mode }) => {
             }
           : {},
       }),
-      viteTsConfigPaths({ projects: ['./tsconfig.json'] }),
-      tailwindcss(),
-      tanstackStart(),
       viteReact(),
     ],
   }
