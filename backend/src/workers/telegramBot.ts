@@ -128,8 +128,11 @@ export const stopTelegramWorker = (): void => {
   abort?.abort();
 };
 
-/** Starts polling and the 5-minute offer-alert pass; a no-op without TELEGRAM_BOT_TOKEN. */
-export const startTelegramWorker = (): void => {
+/**
+ * Starts polling and the 5-minute offer-alert pass; a no-op without TELEGRAM_BOT_TOKEN. `standalone` skips the worker
+ * lease, for a single replay host that runs no other workers.
+ */
+export const startTelegramWorker = (opts: { standalone?: boolean } = {}): void => {
   if (!TELEGRAM_BOT_TOKEN) {
     log('info', 'TELEGRAM_BOT_TOKEN unset: bot worker not started');
     return;
@@ -137,7 +140,7 @@ export const startTelegramWorker = (): void => {
   if (!stopped) return;
   stopped = false;
   abort = new AbortController();
-  const keepGoing = (): boolean => !stopped && isWorkerLeader();
+  const keepGoing = (): boolean => !stopped && (opts.standalone === true || isWorkerLeader());
   void pollLoop({ client: telegram, store: prismaLinkStore, handle: (u) => handleUpdate(u, { store: prismaLinkStore, client: telegram }), keepGoing, wait: sleep, signal: abort.signal })
     .catch((err) => log(isNotMigrated(err) ? 'warn' : 'error', isNotMigrated(err) ? 'telegram tables missing: apply migration 0002_telegram_link' : 'poll loop stopped', { err: errMsg(err) }))
     .finally(() => {

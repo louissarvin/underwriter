@@ -1,6 +1,6 @@
 import './dotenv.ts';
 
-import { APP_PORT, FIXTURES, NODE_ENV, WORKERS_ENABLED } from './src/config/main-config.ts';
+import { APP_PORT, FIXTURES, NODE_ENV, TELEGRAM_STANDALONE, WORKERS_ENABLED } from './src/config/main-config.ts';
 import { buildApp } from './src/app.ts';
 import { prismaQuery } from './src/lib/prisma.ts';
 import { logger } from './src/utils/logger.ts';
@@ -96,6 +96,8 @@ const start = async (): Promise<void> => {
         await ensureSnapshot().catch((err) => logger.warn({ err }, 'replay loan-watch warm-up failed'));
       })();
     }
+
+    if (!WORKERS_ENABLED && TELEGRAM_STANDALONE) startTelegramWorker({ standalone: true });
 
     if (WORKERS_ENABLED) {
       startWorkersWhenLeader(startWorkers);

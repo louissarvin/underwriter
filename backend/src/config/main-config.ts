@@ -111,6 +111,8 @@ export const JUPITER_MAX_QUEUE_MS: number = num(process.env.JUPITER_MAX_QUEUE_MS
 
 // Telegram alerts (optional)
 export const TELEGRAM_BOT_TOKEN: string = process.env.TELEGRAM_BOT_TOKEN || '';
+// Replay hosts run no workers; this starts only the bot (linking and offer alerts), with no worker lease
+export const TELEGRAM_STANDALONE: boolean = process.env.TELEGRAM_STANDALONE === '1';
 
 // Workers can be disabled for one-off scripts and tests
 export const WORKERS_ENABLED: boolean = process.env.WORKERS_ENABLED !== '0';
@@ -165,6 +167,7 @@ export default {
   JUPITER_API_KEY,
   JUPITER_MAX_QUEUE_MS,
   TELEGRAM_BOT_TOKEN,
+  TELEGRAM_STANDALONE,
   WORKERS_ENABLED,
   RAILWAY_HEALTHCHECK_TIMEOUT_SEC,
   READY_WARM_DEADLINE_SEC,
