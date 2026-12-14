@@ -41,10 +41,13 @@ export interface FixtureFile {
   body: unknown;
 }
 
+/** Its message reaches API responses (live gate errors), so it stays plain; the key is for logs and FIXTURES=fill. */
 export class FixtureMissingError extends Error {
+  readonly key: string;
   constructor(key: string) {
-    super(`No recorded fixture for ${key}. Run once with FIXTURES=record and a valid key.`);
+    super('not in the recorded replay data');
     this.name = 'FixtureMissingError';
+    this.key = key;
   }
 }
 

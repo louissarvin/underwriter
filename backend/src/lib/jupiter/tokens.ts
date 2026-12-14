@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { planBatch } from '../coingecko/batchReplay.ts';
+import { planBatchWithGaps } from '../coingecko/batchReplay.ts';
 import { cached, TTL } from '../coingecko/cache.ts';
 import type { Provenance } from '../coingecko/provenance.ts';
 import { isPubkey } from '../../utils/solanaUtils.ts';
@@ -149,11 +149,15 @@ const uniqueMints = (mints: string[]): string[] => {
   return u;
 };
 
-/** Jupiter Tokens V2 by mint, 100 per call. Mints Jupiter does not know are absent from the map. */
-export const getJupTokens = async (mints: string[]): Promise<{ tokens: Record<string, JupToken>; provenance: Provenance[] }> => {
+/**
+ * Jupiter Tokens V2 by mint, 100 per call. Mints Jupiter does not know are absent from the map; replay mints with no
+ * recording are listed in `unrecorded` instead, since their absence says nothing about Jupiter.
+ */
+export const getJupTokens = async (mints: string[]): Promise<{ tokens: Record<string, JupToken>; unrecorded: string[]; provenance: Provenance[] }> => {
   const tokens: Record<string, JupToken> = {};
   const provenance: Provenance[] = [];
-  for (const call of await planBatch({ source: 'jupiter', path: TOKENS_PATH, param: 'query' }, uniqueMints(mints), TOKENS_MAX)) {
+  const plan = await planBatchWithGaps({ source: 'jupiter', path: TOKENS_PATH, param: 'query' }, uniqueMints(mints), TOKENS_MAX, { partial: true });
+  for (const call of plan.calls) {
     const query = call.query as Record<string, string>;
     const r = await cached('jupiter', TOKENS_PATH, query, TTL.jupTokens, () => jupGet<unknown>(TOKENS_PATH, query));
     provenance.push(r.provenance);
@@ -165,7 +169,7 @@ export const getJupTokens = async (mints: string[]): Promise<{ tokens: Record<st
       if (t && want.has(t.mint)) tokens[t.mint] = t;
     }
   }
-  return { tokens, provenance };
+  return { tokens, unrecorded: plan.unrecorded, provenance };
 };
 
 const PriceEntry = z.object({ usdPrice: z.number().nullish(), blockId: z.number().nullish(), liquidity: z.number().nullish() });
@@ -180,11 +184,12 @@ export interface JupPrice {
  * Jupiter Price V3, 50 per call. Tokens without a reliable price are omitted upstream, so a mint missing
  * from `prices` is itself the signal (listed in `omitted`).
  */
-export const getJupPrices = async (mints: string[]): Promise<{ prices: Record<string, JupPrice>; omitted: string[]; provenance: Provenance[] }> => {
+export const getJupPrices = async (mints: string[]): Promise<{ prices: Record<string, JupPrice>; omitted: string[]; unrecorded: string[]; provenance: Provenance[] }> => {
   const prices: Record<string, JupPrice> = {};
   const omitted: string[] = [];
   const provenance: Provenance[] = [];
-  for (const call of await planBatch({ source: 'jupiter', path: PRICE_PATH, param: 'ids' }, uniqueMints(mints), PRICE_MAX)) {
+  const plan = await planBatchWithGaps({ source: 'jupiter', path: PRICE_PATH, param: 'ids' }, uniqueMints(mints), PRICE_MAX, { partial: true });
+  for (const call of plan.calls) {
     const query = call.query as Record<string, string>;
     const r = await cached('jupiter', PRICE_PATH, query, TTL.jupPrice, () => jupGet<unknown>(PRICE_PATH, query));
     provenance.push(r.provenance);
@@ -197,5 +202,5 @@ export const getJupPrices = async (mints: string[]): Promise<{ prices: Record<st
       else prices[m] = { usdPrice: usd, blockId: p.success ? (p.data.blockId ?? null) : null, liquidityUsd: p.success ? fin(p.data.liquidity) : null };
     }
   }
-  return { prices, omitted, provenance };
+  return { prices, omitted, unrecorded: plan.unrecorded, provenance };
 };

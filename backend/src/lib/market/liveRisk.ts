@@ -668,10 +668,11 @@ export const getLiveRisk = async (mints: string[], opts: LiveRiskOpts = {}): Pro
   }
 
   for (const m of todo) {
-    const price = jp ? { returned: !jp.omitted.includes(m), usd: jp.prices[m]?.usdPrice ?? null } : { returned: null, usd: null };
+    const price = jp && !jp.unrecorded.includes(m) ? { returned: !jp.omitted.includes(m), usd: jp.prices[m]?.usdPrice ?? null } : { returned: null, usd: null };
     const p = pm.get(m) ?? null;
     const errs = p || pm.has(m) ? shared : [...shared, 'coingecko: deferred, too many cold mints in this request'];
-    const lr = assemble(m, p, jt === null, jt?.tokens[m] ?? null, price, poolsLive, opts.cohorts?.[m] ?? null, errs, prov.list());
+    const jupUnread = jt === null || jt.unrecorded.includes(m);
+    const lr = assemble(m, p, jupUnread, jt?.tokens[m] ?? null, price, poolsLive, opts.cohorts?.[m] ?? null, errs, prov.list());
     // Only cache complete rounds, so deferred mints retry next request
     if (p) live.set(m, lr);
     out[m] = lr;

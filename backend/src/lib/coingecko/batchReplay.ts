@@ -51,15 +51,25 @@ const chunked = (spec: BatchSpec, ids: string[], max: number): BatchCall[] => {
   return out;
 };
 
-/**
- * Calls to make for a batch endpoint whose cache key is the exact id set. Live: plain chunks. Replay: each id is served
- * by the latest recorded call that holds it, so a different mix of ids still replays; ids no recording holds throw.
- * Fill: as replay, plus new chunks for the uncovered ids (recorded by the cache).
- */
-export const planBatch = async (spec: BatchSpec, ids: string[], max: number): Promise<BatchCall[]> => {
-  if (FIXTURE_MODE !== 'replay' && FIXTURE_MODE !== 'fill') return chunked(spec, ids, max);
+export interface BatchPlan {
+  calls: BatchCall[];
+  /** Replay with `partial` only: requested ids no recording holds; callers report them as unread, never as absent upstream. */
+  unrecorded: string[];
+  /** Fill only: ids planned as new chunks, which the cache records live. */
+  fresh: string[];
+}
+
+/** Pure planner over loaded recordings; see planBatch. */
+export const planFromRecorded = (
+  spec: BatchSpec,
+  recorded: FixtureFile[],
+  ids: string[],
+  max: number,
+  mode: 'replay' | 'fill',
+  partial = false
+): BatchPlan => {
   const best = new Map<string, FixtureFile>();
-  for (const f of await loadFixtures(spec.source)) {
+  for (const f of recorded) {
     const list = recordedIds(spec, f);
     if (!list) continue;
     for (const id of list) {
@@ -74,14 +84,30 @@ export const planBatch = async (spec: BatchSpec, ids: string[], max: number): Pr
     if (!f) missing.push(id);
     else groups.set(f, [...(groups.get(f) ?? []), id]);
   }
-  if (missing.length && FIXTURE_MODE === 'replay') {
+  const recordedCalls = [...groups].map(([f, g]) => callFor(spec, recordedIds(spec, f) as string[], g));
+  if (missing.length && mode === 'replay') {
+    if (partial) return { calls: recordedCalls, unrecorded: missing, fresh: [] };
     const where = 'pathPrefix' in spec ? spec.pathPrefix : `${spec.path}?${spec.param}=`;
     throw new FixtureMissingError(`${spec.source}:${where}${missing.join(',')}`);
   }
-  if (missing.length) fixtureCache.delete(spec.source);
-  const recorded = [...groups].map(([f, g]) => callFor(spec, recordedIds(spec, f) as string[], g));
-  return [...recorded, ...chunked(spec, missing, max)];
+  return { calls: [...recordedCalls, ...chunked(spec, missing, max)], unrecorded: [], fresh: missing };
 };
+
+/**
+ * Calls to make for a batch endpoint whose cache key is the exact id set. Live: plain chunks. Replay: each id is served
+ * by the latest recorded call that holds it, so a different mix of ids still replays; ids no recording holds throw, or
+ * with `partial` come back in `unrecorded` so one gap cannot fail the whole batch. Fill: as replay, plus new chunks for
+ * the uncovered ids (recorded by the cache).
+ */
+export const planBatchWithGaps = async (spec: BatchSpec, ids: string[], max: number, opts: { partial?: boolean } = {}): Promise<BatchPlan> => {
+  if (FIXTURE_MODE !== 'replay' && FIXTURE_MODE !== 'fill') return { calls: chunked(spec, ids, max), unrecorded: [], fresh: [] };
+  const plan = planFromRecorded(spec, await loadFixtures(spec.source), ids, max, FIXTURE_MODE, opts.partial);
+  // New recordings land on disk during fill, so the next plan must reload them
+  if (plan.fresh.length) fixtureCache.delete(spec.source);
+  return plan;
+};
+
+export const planBatch = async (spec: BatchSpec, ids: string[], max: number): Promise<BatchCall[]> => (await planBatchWithGaps(spec, ids, max)).calls;
 
 /** Test helper. */
 export const _resetBatchReplay = (): void => fixtureCache.clear();

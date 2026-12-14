@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { planBatch } from '../coingecko/batchReplay.ts';
+import { planBatchWithGaps } from '../coingecko/batchReplay.ts';
 import { cgCached, TTL } from '../coingecko/cache.ts';
 import { NETWORK } from '../coingecko/client.ts';
 import type { Provenance } from '../coingecko/provenance.ts';
@@ -99,7 +99,8 @@ export const getPoolsMulti = async (addresses: string[]): Promise<{ pools: Recor
   const pools: Record<string, PoolLive> = {};
   const provenance: Provenance[] = [];
   const spec = { source: 'coingecko' as const, pathPrefix: `/onchain/networks/${NETWORK}/pools/multi/`, query: { include_volume_breakdown: true, include_composition: true } };
-  for (const call of await planBatch(spec, unique, POOLS_PER_CALL)) {
+  // Replay pools with no recording are skipped like unknown pools, so the mint reads as exit liquidity unknown
+  for (const call of (await planBatchWithGaps(spec, unique, POOLS_PER_CALL, { partial: true })).calls) {
     const r = await cgCached<unknown>(call.path, call.query, TTL.poolsMulti);
     provenance.push(r.provenance);
     const want = new Set(call.ids);
