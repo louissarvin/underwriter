@@ -226,6 +226,7 @@ Recorded on 2026-12-14 from the hosted app (https://underwriter-web.vercel.app, 
 | `15_wallet_signin.mp4` | 0:28 | Connect, Phantom, the Sign In request (Cancel or Confirm), signed in with the menu (My loans, Alerts, Disconnect), then My loans and a lender's active loans and history. Recorded by hand in Chrome with Phantom on mainnet | 2:40 Alerts |
 | `16_verify_prereg.mp4` | 0:13 | `bun run verify:prereg` against Solana devnet: 22 PASS, 0 FAIL, "PASS: every check passed". Replayed from a real run on 2026-12-15 with its real timing | 2:25 Method ("anyone can check that with one command") |
 | `17_blink_preview.mp4` | 0:29 | Offer page, **Preview the Blink**, then the Blink card rendered from the Action: icon, host, title, description, the three buttons and the Action URL | 1:50 Offer |
+| `18_telegram_alerts.mp4` | 0:58 | Sign in, Alerts, **Connect Telegram**, the bot chat in Telegram with **Start**, the bot's reply "Linked wallet ... to this chat", then the Alerts card turning **Linked** by itself with the default alert on. The web part uses a recording-only "Demo wallet" (a fresh keypair that signs the real sign-in message); the Telegram part is the real @UnderwriterAlertsBot | 2:40 Alerts |
 
 Every beat below now has footage. Only the two FACE shots (0:00 and 2:52) are yours to film. To re-take the wallet clip: macOS **Cmd+Shift+5**, Record Selected Portion over the Chrome page, then Connect, Phantom, sign, My loans, Alerts. Phantom must be on mainnet: with Testnet Mode on it refuses the mainnet sign-in and the app shows "Phantom could not sign the message". dial.to is paused by its owner, so the Blink beat uses clips 12 and 17.
 
@@ -310,7 +311,7 @@ Values in [brackets] are read from the screen on the day.
 
 "Lenders sign in with one message, no transaction, see their own loans, and get a Telegram ping when one gets close to default."
 
-If the bot token is not configured: stop at **My loans** and drop the last half of the line.
+The bot is live as @UnderwriterAlertsBot on the hosted API (standalone mode, `TELEGRAM_STANDALONE=1`). If it is ever down, stop at **My loans** and drop the last half of the line.
 
 ### 2:52 to 3:00. FACE
 
