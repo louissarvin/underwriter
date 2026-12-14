@@ -13,7 +13,7 @@ Offerbook lends at fixed rates with no price liquidations, so a lender's whole r
 ![SAS](https://img.shields.io/badge/SAS-rating%20v2-111111)
 ![actions](https://img.shields.io/badge/Solana%20Actions-2.4-111111)
 ![tests](https://img.shields.io/badge/tests-629%20passing-111111)
-![license](https://img.shields.io/badge/license-not%20yet%20chosen-111111)
+![license](https://img.shields.io/badge/license-MIT-111111)
 
 Live demo: not hosted yet · API: not hosted yet ([run it locally](#try-it-in-two-minutes)) · Video: not recorded yet · [Demo script](docs/DEMO_SCRIPT.md) · [Verify prereg](backend/docs/VERIFY_PREREG.md) · [DEPLOY.md](backend/DEPLOY.md)
 
@@ -443,7 +443,8 @@ Optional. With `HELIUS_API_KEY` set, Offerbook reads use `getProgramAccountsV2` 
 | [`backend/reports/`](backend/reports) | Attested backtest reports, eval plans, lender returns, price audit, published ratings |
 | [`backend/fixtures/`](backend/fixtures) | Recorded Offerbook snapshot and Coingecko responses for offline replay |
 | [`backend/openapi.json`](backend/openapi.json) | OpenAPI spec (46 paths) |
-| [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | Three-minute demo script |
+| [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | Manual test and three-minute demo script |
+| [`docs/screenshots/`](docs/screenshots) | README screenshots of the current build |
 | [`docker-compose.yml`](docker-compose.yml) | Postgres plus API, one command |
 
 ## Run locally
@@ -656,25 +657,23 @@ Limits: devnet only; any authorized signer can close an attestation (detected, n
 
 ## Screenshots
 
-Captured 2026-12-09 to 2026-12-13 against the replay API, 1440 px wide. More, including mobile and dark mode, in [`web/design-src/screens/v3/`](web/design-src/screens/v3).
+Captured 2026-12-14 from the production build against the replay API, 1440 px wide. Older frames, including mobile and dark mode, are in [`web/design-src/screens/v3/`](web/design-src/screens/v3).
 
-Home, with the live book summary, verdict cards, returns and attestations:
+Home: the book summary, one priced offer and its on-chain rating, read from Solana devnet:
 
-![Home](web/design-src/screens/v3/home-1440-full.png)
+![Home](docs/screenshots/home.png)
 
-The scored book:
+The scored book, sorted by expected profit, with the live risk gate and over-limit offers held back:
 
-![Book](web/design-src/screens/v3/book-1440-full.png)
+![Book](docs/screenshots/book.png)
 
-One offer, with its rating verified by the browser against Solana devnet:
+One offer: offered against break-even APY, default probability, expected loss, max LTV, break-even by term and similar past loans:
 
-![Offer](web/design-src/screens/v3/offer-1440.png)
+![Offer](docs/screenshots/offer.png)
 
-One collateral: price, open offers, loan history, break-even grid, exit haircut and rating:
+The same offer with Show the API on: every card lists the Coingecko, GeckoTerminal and Jupiter calls behind it:
 
-![Collateral](web/design-src/screens/v3/collateral-1440.png)
-
-Also in the folder: `wallet-1440.png`, `cases-1440.png`, `method-1440.png`, `dark-home-1440.png`, `dark-offer-1440.png`, and mobile frames `mobile-home.png`, `mobile-book.png`, `mobile-offer.png`, `mobile-collateral.png`, `mobile-wallet.png`, `mobile-cases.png`, `mobile-alerts.png`, `mobile-home-api.png`, `mobile-offer-api.png`.
+![Show the API](docs/screenshots/offer-show-api.png)
 
 ## Disclaimers
 
@@ -682,7 +681,7 @@ Underwriter is independent and not affiliated with Jupiter, Offerbook or Coingec
 
 ## License
 
-No license has been chosen yet. Until one is, all rights are reserved.
+[MIT](LICENSE).
 
 ## AI use
 
