@@ -1,4 +1,4 @@
-# Railway CLI uploads ignore .gitignore outside a git repo, so secrets are listed here explicitly
+# CLI uploads (Railway, Vercel) do not read .gitignore, so secrets are listed here explicitly
 .env
 .env.*
 !.env.example

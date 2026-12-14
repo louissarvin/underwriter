@@ -1,0 +1,18 @@
+# CLI uploads (Railway, Vercel) do not read .gitignore, so secrets are listed here explicitly
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+node_modules
+.output
+.nitro
+.tanstack
+.vinxi
+dist
+dist-ssr
+.claude
+.vscode
+.mcp.json
+design-src
