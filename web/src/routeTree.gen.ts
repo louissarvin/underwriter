@@ -17,6 +17,7 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as MethodRouteImport } from './routes/method'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as WalletRouteImport } from './routes/wallet'
+import { Route as BlinkOfferIdRouteImport } from './routes/blink.$offerId'
 import { Route as CasesIndexRouteImport } from './routes/cases.index'
 import { Route as CasesPubkeyRouteImport } from './routes/cases.$pubkey'
 import { Route as CollateralMintRouteImport } from './routes/collateral.$mint'
@@ -62,6 +63,11 @@ const WalletRoute = WalletRouteImport.update({
   path: '/wallet',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlinkOfferIdRoute = BlinkOfferIdRouteImport.update({
+  id: '/blink/$offerId',
+  path: '/blink/$offerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CasesIndexRoute = CasesIndexRouteImport.update({
   id: '/cases/',
   path: '/cases/',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/method': typeof MethodRoute
   '/returns': typeof ReturnsRoute
   '/wallet': typeof WalletRoute
+  '/blink/$offerId': typeof BlinkOfferIdRoute
   '/cases/$pubkey': typeof CasesPubkeyRoute
   '/collateral/$mint': typeof CollateralMintRoute
   '/offer/$offerId': typeof OfferOfferIdRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/method': typeof MethodRoute
   '/returns': typeof ReturnsRoute
   '/wallet': typeof WalletRoute
+  '/blink/$offerId': typeof BlinkOfferIdRoute
   '/cases/$pubkey': typeof CasesPubkeyRoute
   '/collateral/$mint': typeof CollateralMintRoute
   '/offer/$offerId': typeof OfferOfferIdRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/method': typeof MethodRoute
   '/returns': typeof ReturnsRoute
   '/wallet': typeof WalletRoute
+  '/blink/$offerId': typeof BlinkOfferIdRoute
   '/cases/$pubkey': typeof CasesPubkeyRoute
   '/collateral/$mint': typeof CollateralMintRoute
   '/offer/$offerId': typeof OfferOfferIdRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/method'
     | '/returns'
     | '/wallet'
+    | '/blink/$offerId'
     | '/cases/$pubkey'
     | '/collateral/$mint'
     | '/offer/$offerId'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/method'
     | '/returns'
     | '/wallet'
+    | '/blink/$offerId'
     | '/cases/$pubkey'
     | '/collateral/$mint'
     | '/offer/$offerId'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/method'
     | '/returns'
     | '/wallet'
+    | '/blink/$offerId'
     | '/cases/$pubkey'
     | '/collateral/$mint'
     | '/offer/$offerId'
@@ -180,6 +192,7 @@ export interface RootRouteChildren {
   MethodRoute: typeof MethodRoute
   ReturnsRoute: typeof ReturnsRoute
   WalletRoute: typeof WalletRoute
+  BlinkOfferIdRoute: typeof BlinkOfferIdRoute
   CasesPubkeyRoute: typeof CasesPubkeyRoute
   CollateralMintRoute: typeof CollateralMintRoute
   OfferOfferIdRoute: typeof OfferOfferIdRoute
@@ -244,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WalletRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blink/$offerId': {
+      id: '/blink/$offerId'
+      path: '/blink/$offerId'
+      fullPath: '/blink/$offerId'
+      preLoaderRoute: typeof BlinkOfferIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cases/': {
       id: '/cases/'
       path: '/cases'
@@ -284,6 +304,7 @@ const rootRouteChildren: RootRouteChildren = {
   MethodRoute: MethodRoute,
   ReturnsRoute: ReturnsRoute,
   WalletRoute: WalletRoute,
+  BlinkOfferIdRoute: BlinkOfferIdRoute,
   CasesPubkeyRoute: CasesPubkeyRoute,
   CollateralMintRoute: CollateralMintRoute,
   OfferOfferIdRoute: OfferOfferIdRoute,
