@@ -169,6 +169,7 @@ export function Nav() {
           scrolled ? 'opacity-100' : 'opacity-0',
         )}
       />
+      {/* The centred pill needs about 1270px beside the right buttons; below xl the menu button takes over */}
       <div className="relative mx-auto flex max-w-[1600px] items-start justify-between px-5 md:px-12">
         <Link
           to="/"
@@ -183,7 +184,7 @@ export function Nav() {
 
         <div
           ref={deskRef}
-          className="pointer-events-auto absolute left-1/2 top-0 hidden -translate-x-1/2 md:block"
+          className="pointer-events-auto absolute left-1/2 top-0 hidden -translate-x-1/2 xl:block"
         >
           <nav
             aria-label="Main"
@@ -312,7 +313,7 @@ export function Nav() {
             aria-expanded={sheet}
             data-menu-button
             onClick={() => setSheet((v) => !v)}
-            className={cnm(circle, 'md:hidden')}
+            className={cnm(circle, 'xl:hidden')}
           >
             <Bars open={sheet} />
           </button>
@@ -327,7 +328,7 @@ export function Nav() {
               exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.15 } }}
               transition={springNav}
               style={{ originY: 0 }}
-              className="pointer-events-auto fixed inset-x-4 top-[64px] rounded-[24px] bg-surface p-3 text-ink shadow-[0_0_0_1px_var(--color-line),0_2px_20px_rgba(0,0,0,0.06),0_16px_44px_rgba(0,0,0,0.08)] md:hidden"
+              className="pointer-events-auto fixed inset-x-4 top-[64px] rounded-[24px] bg-surface p-3 text-ink shadow-[0_0_0_1px_var(--color-line),0_2px_20px_rgba(0,0,0,0.06),0_16px_44px_rgba(0,0,0,0.08)] md:left-auto md:right-12 md:top-[88px] md:w-[320px] xl:hidden"
             >
               <ul>
                 {[...product, { label: 'Method', to: '/method' as const }].map(
