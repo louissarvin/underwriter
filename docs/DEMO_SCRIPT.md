@@ -194,7 +194,7 @@ Open these as tabs, left to right, before recording.
 ## Before you hit record
 
 - [ ] Browser window 1440x900, zoom 100%, light theme, bookmarks bar hidden.
-- [ ] Live API warm: `curl https://underwriter-api.vercel.app/ready` shows `data.warmup.state` `done`. If you record in replay, the amber chip stays in frame; say so once.
+- [ ] Hosted API awake: open https://underwriter-web.vercel.app and click through Book, the demo offer, Collateral and Case files once (it scales to zero after 5 idle minutes). The amber replay chip stays in frame; say once that it is a replay of the Dec 8 mainnet snapshot.
 - [ ] **Show the API** is off at the start.
 - [ ] Wallet extension installed and unlocked, already approved for the site once so the prompt is quick.
 - [ ] Telegram: if `TELEGRAM_BOT_TOKEN` is not set on the server, skip the alerts beat and end the wallet segment on **My loans**.
@@ -202,6 +202,23 @@ Open these as tabs, left to right, before recording.
 - [ ] Check credits on `/method` (Coingecko usage): above the floor shown there.
 - [ ] Waits are cuts. Never film a spinner; cut to the loaded page.
 - [ ] Nothing private on screen: no `.env`, no dashboard, no RPC URL with a key, no email.
+
+## Recorded screen clips
+
+Recorded on 2026-12-14 from the hosted app (https://underwriter-web.vercel.app, replay of the Dec 8 snapshot), 1440x810 at 30 fps, no browser chrome, loading frames trimmed. They are local files in `demo-recordings/trimmed/` (gitignored), ready to cut under your voice over. `underwriter-broll-all.mp4` is all eight in order (4:12).
+
+| Clip | Length | What it shows | Use in segment |
+|---|---|---|---|
+| `01_home_book_offer.mp4` | 0:50 | Hero and its three cards, Open the book, the table sorted by expected profit with live gates, then the SOL offer address typed into Rate an offer and its rate card | 0:15 Home, 0:27 Book, 0:45 Offer |
+| `02_show_api.mp4` | 0:28 | Show the API on, the rate card's 16 calls (GeckoTerminal, Jupiter, Underwriter), then Loans like this one, the clean live gate and the price check | 1:20 Offer |
+| `03_onchain_rating.mp4` | 0:29 | The on-chain rating with all nine browser checks passing, then View on Solana Explorer: the SAS attestation account, its credential, schema, signer and four successful devnet transactions | 1:50 Offer |
+| `04_prereg_tx.mp4` | 0:48 | Method: pre-registered 06:14, report 06:17, results attested 06:18 with the hashes, then the devnet transaction on Explorer (Success, Finalized, Create Attestation, program logs) | 2:25 Method |
+| `05_collateral.mp4` | 0:23 | SOL as collateral: price chart, open offers, loan history, market, price check, break-even grid | 1:35 Collateral |
+| `06_case_files.mp4` | 0:32 | Case files: underpriced against generous returns, the largest losses, one defaulted loan opened | 2:10 Case files |
+| `07_wallet_check.mp4` | 0:26 | Check a wallet: a real lender address typed in, active loans with health, default probability and live gate, then loan history | 2:40 (when Telegram is not set) |
+| `08_returns.mp4` | 0:18 | Lender returns: realized APY against break-even, by verdict, by term and by cohort | 0:15 Home (track record) or 2:25 Method |
+
+Not recorded by script: wallet sign-in. Phantom asks you to approve it, so record it yourself in your own Chrome (Connect, Phantom, approve the message, My loans). dial.to returned 403/503 for every page on 2026-12-14, so the Blink beat shows **Share as Blink** on the offer page rather than dial.to.
 
 ## The script
 
