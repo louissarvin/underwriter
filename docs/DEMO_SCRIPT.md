@@ -6,8 +6,8 @@
 
 | What | Where |
 |---|---|
-| Web app | Hosted: `<web url>` (not hosted yet). Local production build: http://localhost:3201 |
-| API | Hosted: `<api url>`. Local: http://localhost:3700, Swagger UI at `/docs` |
+| Web app | Hosted: https://underwriter-web.vercel.app (replay of the Dec 8 snapshot). Local production build: http://localhost:3201 |
+| API | Hosted: https://underwriter-api.vercel.app (replay; scales to zero after 5 idle minutes, so open it once before recording). Local: http://localhost:3700, Swagger UI at `/docs` |
 | SAS credential `underwriter` (devnet) | `3vifvM9pmhV8wFUvJC1g96DFeCTmUq4V3jRbXuRvsCcx` |
 | Credential authority (offline key) | `DhSgXdcf5DtVVquuMPEZkXmDbfPUJfWckLQEHq9SkyTq` |
 | Rating schema `uw-collateral-rating-v2` | `4Pie8dnkmDV9DuEALHpRisr9YFzN1hkEbde3Ln6bgVK8` |
@@ -157,13 +157,13 @@ Open these as tabs, left to right, before recording.
 
 | Tab | URL | Used at |
 |---|---|---|
-| 1 Home | `<web url>/` | 0:15, 2:52 |
-| 2 Book | `<web url>/book` | 0:27 |
-| 3 Offer | `<web url>/offer/<offer id>` | 0:45, 1:20, 1:50 |
-| 4 Collateral | `<web url>/collateral/So11111111111111111111111111111111111111112` | 1:35 |
-| 5 Case files | `<web url>/cases` | 2:10 |
-| 6 Method | `<web url>/method` | 2:25 |
-| 7 Alerts | `<web url>/alerts` | 2:40 |
+| 1 Home | `https://underwriter-web.vercel.app/` | 0:15, 2:52 |
+| 2 Book | `https://underwriter-web.vercel.app/book` | 0:27 |
+| 3 Offer | `https://underwriter-web.vercel.app/offer/<offer id>` | 0:45, 1:20, 1:50 |
+| 4 Collateral | `https://underwriter-web.vercel.app/collateral/So11111111111111111111111111111111111111112` | 1:35 |
+| 5 Case files | `https://underwriter-web.vercel.app/cases` | 2:10 |
+| 6 Method | `https://underwriter-web.vercel.app/method` | 2:25 |
+| 7 Alerts | `https://underwriter-web.vercel.app/alerts` | 2:40 |
 
 `<offer id>`: pick a SOL offer from the book with a clean live gate and a Generous verdict on the day. In replay use `FMLW3VSKLiKTUQK6KBQRtntgxKZaKobuZB7k82YnrnKd`.
 
@@ -194,7 +194,7 @@ Open these as tabs, left to right, before recording.
 ## Before you hit record
 
 - [ ] Browser window 1440x900, zoom 100%, light theme, bookmarks bar hidden.
-- [ ] Live API warm: `curl <api url>/ready` shows `data.warmup.state` `done`. If you record in replay, the amber chip stays in frame; say so once.
+- [ ] Live API warm: `curl https://underwriter-api.vercel.app/ready` shows `data.warmup.state` `done`. If you record in replay, the amber chip stays in frame; say so once.
 - [ ] **Show the API** is off at the start.
 - [ ] Wallet extension installed and unlocked, already approved for the site once so the prompt is quick.
 - [ ] Telegram: if `TELEGRAM_BOT_TOKEN` is not set on the server, skip the alerts beat and end the wallet segment on **My loans**.
@@ -342,7 +342,7 @@ Deadline **2026-12-15 23:59 UTC**. Winners announced **2026-12-22**. Match these
 | Project name | Underwriter |
 | Short description | Credit risk for Jupiter Offerbook loans. Offerbook has no liquidations, so a lender's whole risk is the decision at origin. Underwriter prices every open offer (default probability, expected loss, max LTV, break-even APY) from Coingecko onchain data, shows the base rate of similar past loans, and writes its ratings to Solana so anyone can verify them. |
 | Track | Trading & Financial Markets |
-| Live app | `<web url>` |
+| Live app | `https://underwriter-web.vercel.app` |
 | GitHub repo (public) | `<repo url>` |
 | Demo video (up to 3 min) | `<video url>` (YouTube, Loom or X, public link) |
 

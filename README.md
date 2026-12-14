@@ -15,7 +15,7 @@ Offerbook lends at fixed rates with no price liquidations, so a lender's whole r
 ![tests](https://img.shields.io/badge/tests-629%20passing-111111)
 ![license](https://img.shields.io/badge/license-MIT-111111)
 
-Live demo: not hosted yet · API: not hosted yet ([run it locally](#try-it-in-two-minutes)) · Video: not recorded yet · [Demo script](docs/DEMO_SCRIPT.md) · [Verify prereg](backend/docs/VERIFY_PREREG.md) · [DEPLOY.md](backend/DEPLOY.md)
+Live demo: [underwriter-web.vercel.app](https://underwriter-web.vercel.app) · API: [underwriter-api.vercel.app](https://underwriter-api.vercel.app/docs) (replay of the Dec 8 snapshot) · Video: not recorded yet · [Demo script](docs/DEMO_SCRIPT.md) · [Verify prereg](backend/docs/VERIFY_PREREG.md) · [DEPLOY.md](backend/DEPLOY.md)
 
 </div>
 
@@ -312,8 +312,8 @@ sequenceDiagram
 | All 91 v2 ratings | [`backend/reports/published-v2-ratings.json`](backend/reports/published-v2-ratings.json) |
 | Prereg v1 pre / post | [`8Gd97kpc...`](https://explorer.solana.com/address/8Gd97kpcU2hVYnfkbm9ATC9Qf2AsTXNg7c1bsZeY8EyT?cluster=devnet) ([tx](https://explorer.solana.com/tx/fvhes9mi9mtUmokkhmTHCho7pyis6YLr7LpeTkpeR96PquPUZny7N36QAhYQ9nZKP9eyTzQjGPXEYuxNjaEvNiS?cluster=devnet)) / [`4Q6jHr4R...`](https://explorer.solana.com/address/4Q6jHr4R7Q5MeXNdDu3WV4SLixCEdGkSdiA28StedwAJ?cluster=devnet) ([tx](https://explorer.solana.com/tx/4Pvjf1GPzsbKuuoHRCsATeRebLDpgnLzJ1AmBYkEUrLXGFXCWWSbL2dvTNKaJuCdp4zmnkC9ARTvzzhrrtcLbGrz?cluster=devnet)) |
 | Prereg v1.1 pre / post | [`FKFg8yhN...`](https://explorer.solana.com/address/FKFg8yhNtvgq7PaYaMHk5T9PXSRTcy5Lm8exepJepDbA?cluster=devnet) ([tx](https://explorer.solana.com/tx/5kTpFHYccad69LmBRBvphcj345eXBSvvieSXQekJaLwDYRXqHcR2qeE45wqsApNHWW68XtcdUPwg4Zanw5XEBZns?cluster=devnet)) / [`E7591mvo...`](https://explorer.solana.com/address/E7591mvoLTUrg6eo71gprwocUkpgbNu55XFRv5dZjdUf?cluster=devnet) ([tx](https://explorer.solana.com/tx/4oEtQaXxsT2Vgdg76pLgUAWZeG93uxBfKUrrsjTeSQKos7SStAq8zggQVzmLMDkt5YdX51kMckEBDuipdGs6Pv93?cluster=devnet)) |
-| API | not hosted yet (Railway config ready, see [DEPLOY.md](backend/DEPLOY.md)) |
-| Web | not hosted yet |
+| API | [https://underwriter-api.vercel.app](https://underwriter-api.vercel.app/docs) (Vercel container, replay mode, Neon Postgres) |
+| Web | [https://underwriter-web.vercel.app](https://underwriter-web.vercel.app) (Vercel) |
 
 ## Live evidence
 
@@ -501,7 +501,7 @@ cd backend && bun run typecheck && bun test
 
 | Symptom | Cause | What to do |
 |---|---|---|
-| No live URL | The API and web are not hosted yet | Run the replay locally (one command above) |
+| First page is slow | The hosted API scales to zero after 5 idle minutes and cold starts in a few seconds | Wait a moment or reload; later pages are fast |
 | `503 MODEL_WARMING` with `Retry-After: 30` | A fresh live process is still building the rug cohort model (about 3 minutes on an empty cache) | Retry after the header's delay; the web app does this for you |
 | `503 CREDIT_FLOOR`, "Market data budget exhausted" | Coingecko credits are below the floor, so non-essential calls stop | Cached pages keep working; replay mode never hits it |
 | `verify:prereg` or the rating check fails with 429 | The public devnet RPC rate limits | Set `SAS_RPC_URL` to your own devnet RPC |
@@ -619,16 +619,16 @@ Limits: devnet only; any authorized signer can close an attestation (detected, n
 | Track | Trading & Financial Markets |
 | Deadline | 2026-12-15 23:59 UTC |
 | Winners announced | 2026-12-22 12:00 UTC |
-| Live app | not hosted yet |
-| Repo | this repository (no public remote yet) |
+| Live app | [https://underwriter-web.vercel.app](https://underwriter-web.vercel.app) |
+| Repo | [github.com/louissarvin/underwriter](https://github.com/louissarvin/underwriter) |
 | Demo video | not recorded yet ([script](docs/DEMO_SCRIPT.md)) |
 
 ### What to submit
 
 | Item | Where |
 |---|---|
-| Live app or demo link | Not hosted yet; one-command local replay in [Run locally](#run-locally) |
-| Public GitHub repo | Pending a remote |
+| Live app or demo link | [https://underwriter-web.vercel.app](https://underwriter-web.vercel.app), API [https://underwriter-api.vercel.app](https://underwriter-api.vercel.app/docs) |
+| Public GitHub repo | [github.com/louissarvin/underwriter](https://github.com/louissarvin/underwriter) |
 | Demo video, 3 minutes or less | Not recorded yet; [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
 | README setup steps | [Run locally](#run-locally), [Try it in two minutes](#try-it-in-two-minutes) |
 | `.env.example` | [`backend/.env.example`](backend/.env.example) |
