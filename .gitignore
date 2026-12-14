@@ -22,8 +22,10 @@ node_modules
 /web/design-src/screens/*
 !/web/design-src/screens/v3/
 
-# Not part of the submission
-/docs/
+# Not part of the submission, except the demo script and README screenshots
+/docs/*
+!/docs/DEMO_SCRIPT.md
+!/docs/screenshots/
 /.github/
 .vscode/
 CLAUDE.md
