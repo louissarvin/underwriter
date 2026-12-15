@@ -411,7 +411,7 @@ sequenceDiagram
 **Wallet Standard sign-in (SIWS).**
 - *What it does.* The web app connects any wallet that supports `solana:signIn` (Phantom, Solflare, Backpack). The API verifies the signed message against the input it stored, checks domain, nonce and expiry, consumes the nonce once, and issues a session. One message, never a transaction.
 - *Key files.* [connect.ts:124](web/src/lib/wallet/connect.ts#L124), [siws.ts:93](backend/src/lib/solana/siws.ts#L93).
-- *Live.* Tested against wallet fakes only; no real-wallet test recorded yet.
+- *Live.* Signed in with Phantom on mainnet against the hosted app on 2026-12-15: one Sign In With Solana message, no transaction, then My loans. It is in the [demo video](https://youtu.be/QnJVC9S8ba4) at 2:32. Automated tests use wallet fakes.
 
 ### Jupiter
 
@@ -425,7 +425,7 @@ sequenceDiagram
 - *What it does.* A signed-in wallet gets a one-click `t.me` deep link. The bot receives `/start <token>` by long polling and links that private chat. Alerts cover likely defaults on loans the wallet holds and, opt-in, new generous offers with a clean gate on collateral it has used.
 - *Why it is non-obvious.* Tokens are 128 random bits, stored as sha256, valid 10 minutes and single use. Long polling runs only in the worker leader, so no webhook or public callback URL is needed. Alerts are deduplicated and capped per chat.
 - *Key files.* [link.ts:54](backend/src/lib/telegram/link.ts#L54), [telegramBot.ts:42](backend/src/workers/telegramBot.ts#L42), [telegramRoutes.ts:45](backend/src/routes/telegramRoutes.ts#L45).
-- *Live.* Tested against a fake Telegram client only. Without `TELEGRAM_BOT_TOKEN` the routes answer 503 `TELEGRAM_UNAVAILABLE`.
+- *Live.* The real @UnderwriterAlertsBot runs on the hosted API (`TELEGRAM_STANDALONE=1`). On 2026-12-15 a chat was linked end to end: Connect Telegram, Start in the bot chat, the bot's "Linked wallet" reply, and the Alerts card turning Linked. It is in the [demo video](https://youtu.be/QnJVC9S8ba4) at 2:38; that recording signed in with a recording-only demo wallet. Automated tests use a fake Telegram client. Without `TELEGRAM_BOT_TOKEN` the routes answer 503 `TELEGRAM_UNAVAILABLE`.
 
 ### Helius RPC
 
@@ -574,8 +574,8 @@ Workers sync Offerbook every 2 minutes, keep the scored book and live gates warm
 | Lender returns, case files, similar loans | Real loans, but exploratory and post hoc. Not pre-registered. |
 | Live gate, pool screen, price check | Live only and current-only; never used in the backtest. The attested model's exit haircut still reads the unscreened top pool, but only as a fallback when Jupiter has no sell route; the fix needs a new registration (v1.2). |
 | In replay | No aggregated Coingecko price exists at the snapshot time, so the price check shows null rather than a made-up value. The spoofed-pool composition call was not recorded, so only the activity rules run. |
-| Wallet sign-in and Telegram | Built and tested against fakes. No real-wallet or real-bot test recorded yet. |
-| Hosted deploy | None yet. Railway config is ready; the workspace was limited when we tried. |
+| Wallet sign-in and Telegram | Real Phantom sign-in on mainnet and a real bot link recorded on 2026-12-15 (demo video 2:32 and 2:38). Automated tests use fakes. No alert has fired for a real likely default yet. |
+| Hosted deploy | Web and API on Vercel in replay mode (the Dec 8, 16:47 UTC snapshot), API database on Neon Postgres. See [Live deployment](#live-deployment). Live mode runs locally with a Coingecko key. |
 | Collateral scope | Token collateral only. NFT and trading-card loans are out of scope. |
 
 ## Security

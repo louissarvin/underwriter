@@ -42,7 +42,7 @@ Values below were read from the local replay preview (http://localhost:3201 agai
 5. Scroll to **Price check**.
    See: "Do independent sources agree on the price?" with Jupiter $59.78, Top verified pool $59.52, "Within 5%", "Largest gap 0.45%" *(moves)*. In replay the Coingecko aggregated row says "Not in the recorded data", because none was recorded at the snapshot time. In live mode it shows a price.
 6. Scroll to **On-chain rating**.
-   See: "Valid", "devnet", PD 7 day 1.23%, Max LTV 7 day 78.6%, then the block "Verified by your browser on Solana devnet" with "All checks pass" and seven checks (owned by the SAS program, is an attestation account, issued under the Underwriter credential, uses the v2 rating schema, belongs to this collateral mint, signer is authorized, not expired). This check runs in your browser, not on our server. The age and "Stale" tag move as days pass; the ratings expire Dec 22, 06:10 PM UTC.
+   See: "Valid", "devnet", PD 7 day 1.23%, Max LTV 7 day 78.6%, then the block "Verified by your browser on Solana devnet" with "All checks pass" and eight checks (owned by the SAS program, is an attestation account, issued under the Underwriter credential, uses the v2 rating schema, belongs to this collateral mint, signer is authorized, not expired, rating fields decoded). This check runs in your browser, not on our server. The age and "Stale" tag move as days pass; the ratings expire Dec 22, 06:10 PM UTC.
 7. Click **Sources (23)** near the bottom.
    See: which provider fed what, and the note "Underwriter model estimate, not a Coingecko field, not financial advice".
 8. Turn on **Show the API** (bottom right).
@@ -210,8 +210,8 @@ Recorded on 2026-12-14 from the hosted app (https://underwriter-web.vercel.app, 
 | Clip | Length | What it shows | Use in segment |
 |---|---|---|---|
 | `01_home_book_offer.mp4` | 0:50 | Hero and its three cards, Open the book, the table sorted by expected profit with live gates, then the SOL offer address typed into Rate an offer and its rate card | 0:15 Home, 0:27 Book, 0:45 Offer |
-| `02_show_api.mp4` | 0:28 | Show the API on, the rate card's 16 calls (GeckoTerminal, Jupiter, Underwriter), then Loans like this one, the clean live gate and the price check | 1:20 Offer |
-| `03_onchain_rating.mp4` | 0:29 | The on-chain rating with all nine browser checks passing, then View on Solana Explorer: the SAS attestation account, its credential, schema, signer and four successful devnet transactions | 1:50 Offer |
+| `02_show_api.mp4` | 0:28 | Show the API on, the rate card's calls panel (GeckoTerminal, Jupiter, Underwriter; the hosted badge reads 16, of which 15 are fetched), then Loans like this one, the clean live gate and the price check | 1:20 Offer |
+| `03_onchain_rating.mp4` | 0:29 | The on-chain rating with all eight browser checks passing, then View on Solana Explorer: the SAS attestation account, its credential, schema, signer and four successful devnet transactions | 1:50 Offer |
 | `04_prereg_tx.mp4` | 0:48 | Method: pre-registered 06:14, report 06:17, results attested 06:18 with the hashes, then the devnet transaction on Explorer (Success, Finalized, Create Attestation, program logs) | 2:25 Method |
 | `05_collateral.mp4` | 0:23 | SOL as collateral: price chart, open offers, loan history, market, price check, break-even grid | 1:35 Collateral |
 | `06_case_files.mp4` | 0:32 | Case files: underpriced against generous returns, the largest losses, one defaulted loan opened | 2:10 Case files |
@@ -268,22 +268,22 @@ Values in [brackets] are read from the screen on the day.
 ### 1:20 to 1:35. SCREEN. Tab 3 Offer
 
 1. Do: turn on **Show the API**.
-2. Do: click the "API ×[16]" badge on the top card.
-   You'll see: "[16] calls feed this card", with GeckoTerminal and Jupiter endpoints listed, and the counter "[N] recorded Coingecko answers" (live: "Coingecko calls today").
+2. Do: click the "API ×[N]" badge on the top card.
+   You'll see: "[N] calls feed this card", with GeckoTerminal and Jupiter endpoints listed, and the counter "[N] recorded Coingecko answers" (live: "Coingecko calls today").
 
-"Every card shows the calls behind it. This one is sixteen: Coingecko onchain prices, pools, holders and token info, plus Jupiter quotes."
+"Every card shows the calls behind it: Coingecko onchain prices, pools, holders and token info, plus Jupiter quotes."
 
 ### 1:35 to 1:50. SCREEN. Tab 4 Collateral
 
 1. Do: scroll to **Market**, then Top pools.
    You'll see: "Verified pool liquidity [$23M]" and "Reported [$5B], [3] pools excluded".
 
-"Some Solana pools claim liquidity they don't have. We check each pool's SOL or USDC side and drop the fakes. Here that's [three] pools and about [five] billion dollars that isn't real."
+"Some Solana pools claim liquidity they don't have. Pools that report more than fifty times their daily volume are dropped. Here that's [three] pools and about [five] billion dollars that isn't real."
 
 ### 1:50 to 2:10. SCREEN + BUBBLE. Tab 3 Offer
 
 1. Do: turn **Show the API** off, scroll to **On-chain rating**.
-   You'll see: "Verified by your browser on Solana devnet", "All checks pass", nine green checks.
+   You'll see: "Verified by your browser on Solana devnet", "All checks pass", eight green checks.
 2. Do: scroll up, click **Share as Blink**.
    You'll see: "Link copied".
 
@@ -294,7 +294,7 @@ Values in [brackets] are read from the screen on the day.
 1. Do: rest on the two numbers, keep "Exploratory" in frame.
    You'll see: "Called underpriced at origin −25.3%", "Called generous at origin +30.8%".
 
-"Did it work on past loans? Loans it would have called underpriced lost twenty-five percent a year. Generous ones made thirty-one. That's after the fact, so we label it exploratory."
+"Did it work on past loans? Loans it called generous earned thirty-one percent a year. Underpriced ones lost twenty-five, though that range is wide. That's after the fact, so we label it exploratory."
 
 ### 2:25 to 2:40. SCREEN + BUBBLE. Tab 6 Method
 
