@@ -370,8 +370,8 @@ Deadline **2026-12-15 23:59 UTC**. Winners announced **2026-12-22**. Match these
 | Short description | Credit risk for Jupiter Offerbook loans. Offerbook has no liquidations, so a lender's whole risk is the decision at origin. Underwriter prices every open offer (default probability, expected loss, max LTV, break-even APY) from Coingecko onchain data, shows the base rate of similar past loans, and writes its ratings to Solana so anyone can verify them. |
 | Track | Trading & Financial Markets |
 | Live app | `https://underwriter-web.vercel.app` |
-| GitHub repo (public) | `<repo url>` |
-| Demo video (up to 3 min) | `<video url>` (YouTube, Loom or X, public link) |
+| GitHub repo (public) | https://github.com/louissarvin/underwriter |
+| Demo video (up to 3 min) | https://youtu.be/QnJVC9S8ba4 (2:58, YouTube, unlisted) |
 
 README sections the rules ask for (all in the root [README](../README.md)):
 

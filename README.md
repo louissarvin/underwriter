@@ -15,7 +15,7 @@ Offerbook lends at fixed rates with no price liquidations, so a lender's whole r
 ![tests](https://img.shields.io/badge/tests-629%20passing-111111)
 ![license](https://img.shields.io/badge/license-MIT-111111)
 
-Live demo: [underwriter-web.vercel.app](https://underwriter-web.vercel.app) · API: [underwriter-api.vercel.app](https://underwriter-api.vercel.app/docs) (replay of the Dec 8 snapshot) · Video: not recorded yet · [Demo script](docs/DEMO_SCRIPT.md) · [Verify prereg](backend/docs/VERIFY_PREREG.md) · [DEPLOY.md](backend/DEPLOY.md)
+Live demo: [underwriter-web.vercel.app](https://underwriter-web.vercel.app) · API: [underwriter-api.vercel.app](https://underwriter-api.vercel.app/docs) (replay of the Dec 8 snapshot) · Video: [demo, 2:58](https://youtu.be/QnJVC9S8ba4) · [Demo script](docs/DEMO_SCRIPT.md) · [Verify prereg](backend/docs/VERIFY_PREREG.md) · [DEPLOY.md](backend/DEPLOY.md)
 
 </div>
 
@@ -621,7 +621,7 @@ Limits: devnet only; any authorized signer can close an attestation (detected, n
 | Winners announced | 2026-12-22 12:00 UTC |
 | Live app | [https://underwriter-web.vercel.app](https://underwriter-web.vercel.app) |
 | Repo | [github.com/louissarvin/underwriter](https://github.com/louissarvin/underwriter) |
-| Demo video | not recorded yet ([script](docs/DEMO_SCRIPT.md)) |
+| Demo video | [https://youtu.be/QnJVC9S8ba4](https://youtu.be/QnJVC9S8ba4) (2:58, [script](docs/DEMO_SCRIPT.md)) |
 
 ### What to submit
 
@@ -629,7 +629,7 @@ Limits: devnet only; any authorized signer can close an attestation (detected, n
 |---|---|
 | Live app or demo link | [https://underwriter-web.vercel.app](https://underwriter-web.vercel.app), API [https://underwriter-api.vercel.app](https://underwriter-api.vercel.app/docs) |
 | Public GitHub repo | [github.com/louissarvin/underwriter](https://github.com/louissarvin/underwriter) |
-| Demo video, 3 minutes or less | Not recorded yet; [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
+| Demo video, 3 minutes or less | [https://youtu.be/QnJVC9S8ba4](https://youtu.be/QnJVC9S8ba4) (2:58) |
 | README setup steps | [Run locally](#run-locally), [Try it in two minutes](#try-it-in-two-minutes) |
 | `.env.example` | [`backend/.env.example`](backend/.env.example) |
 | "How Coingecko API is used" | [How Coingecko API is used](#how-coingecko-api-is-used) |
